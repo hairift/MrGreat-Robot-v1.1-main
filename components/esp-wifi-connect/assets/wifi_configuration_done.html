@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <title>Konfigurasi Berhasil - Mr Great Robot</title>
+    <meta charset="utf-8">
+    <meta name="description" content="Status keberhasilan konfigurasi jaringan Wi-Fi Mr Great Robot.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <style>
+/* Hallmark · v2.0.0 · shape: app screen · theme: ucic-cobalt (custom) · posture: restrained */
+/* critique: Brand-consistent completion screen matching portal tokens and dark mode */
+        :root {
+            color-scheme: light dark;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --bg: #f2f5fb;
+            --surface: #fafcff;
+            --border: #c8d4e6;
+            --text: #0f1b2e;
+            --text-muted: #42526b;
+            --brand-rule: #c99300;
+            --success: #157f3d;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0a1220;
+                --surface: #121d32;
+                --border: #2b3d5c;
+                --text: #edf3fc;
+                --text-muted: #a3b4cc;
+                --brand-rule: #e5b322;
+                --success: #4ade80;
+            }
+        }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #0a1220;
+            --surface: #121d32;
+            --border: #2b3d5c;
+            --text: #edf3fc;
+            --text-muted: #a3b4cc;
+            --brand-rule: #e5b322;
+            --success: #4ade80;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            min-height: 100%;
+            overflow-x: clip;
+            margin: 0;
+            font-family: var(--font-sans);
+            color: var(--text);
+            background-color: var(--bg);
+        }
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            padding: 24px;
+            gap: 16px;
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--brand-rule);
+            border-radius: 16px;
+            padding: 32px 24px;
+            max-width: 380px;
+            width: 100%;
+        }
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            margin-bottom: 16px;
+        }
+        .checkmark {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 16px;
+        }
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke: var(--success);
+            fill: none;
+            animation: stroke 0.55s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark__check {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: var(--success);
+            animation: stroke 0.28s cubic-bezier(0.65, 0, 0.45, 1) 0.55s forwards;
+        }
+        @keyframes stroke { to { stroke-dashoffset: 0; } }
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+        .sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        footer {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .checkmark__circle, .checkmark__check {
+                stroke-dashoffset: 0;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="card">
+            <img class="brand-logo" src="data:image/png;base64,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" width="56" height="56" fetchpriority="high" alt="Logo Mr Great Robot">
+            <svg class="checkmark" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="checkmark__circle" cx="26" cy="26" r="24" stroke-width="2.5"/>
+                <path class="checkmark__check" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M14.5 27.2l7.1 7.2 16.3-16.4"/>
+            </svg>
+            <h1 id="message">Konfigurasi berhasil!</h1>
+            <p class="sub" id="sub_message">Mr Great Robot sedang menghubungkan ke jaringan Wi-Fi Anda.</p>
+        </section>
+        <footer>© 2026 Muhammad Arif Triyana | Mr Great Robot</footer>
+    </main>
+    <script>
+        window.addEventListener('load', function() {
+            const params = new URLSearchParams(window.location.search);
+            const theme = params.get('theme') || localStorage.getItem('preferred_theme');
+            if (theme === 'light' || theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            const lang = params.get('lang') || 'id-ID';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = ['ar', 'fa', 'he'].includes(lang.split('-')[0]) ? 'rtl' : 'ltr';
+            const message = params.get('message') || 'Konfigurasi berhasil!';
+            document.title = message + ' - Mr Great Robot';
+            document.getElementById('message').textContent = message;
+            if (lang !== 'id-ID') {
+                document.getElementById('sub_message').textContent = 'Mr Great Robot is connecting to your Wi-Fi network.';
+            }
+            setTimeout(function() {
+                fetch('/exit', { method: 'POST' }).catch(err => console.error('Exit error:', err));
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

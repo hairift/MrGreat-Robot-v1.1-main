@@ -1,22 +1,134 @@
-MIT License
+MR GREAT ROBOT — PERJANJIAN LISENSI PERANGKAT LUNAK KEPEMILIKAN (PROPRIETARY)
+=============================================================================
 
-Copyright (c) 2025 Shenzhen Xinzhi Future Technology Co., Ltd.
-Copyright (c) 2025 Project Contributors
+Hak Cipta (c) 2026 Muhammad Arif Triyana.
+Seluruh hak cipta dilindungi undang-undang.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Versi perangkat lunak : 1.1.0 (basis hulu xiaozhi-esp32 2.6.0)
+Pencipta / Pemegang hak: Muhammad Arif Triyana
+Afiliasi               : Universitas Catur Insan Cendekia (UCIC), Cirebon, Indonesia
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. DEFINISI
+-----------
+"Perangkat Lunak" berarti Firmware dan Sistem Mr Great Robot, termasuk namun
+tidak terbatas pada kode sumber modifikasi, kode objek, dokumentasi, antarmuka
+konfigurasi web, aset visual dan emoji kustom, rekaman audio lokal, sistem
+kendali servo, basis pengetahuan kampus, dan seluruh berkas pendukung yang
+disertakan.
+
+"Pemegang Hak" berarti Muhammad Arif Triyana.
+
+"Pengguna" berarti individu atau badan hukum yang memperoleh akses sah atas
+Perangkat Lunak melalui Pemegang Hak.
+
+
+2. PEMBERIAN LISENSI TERBATAS
+-----------------------------
+Pemegang Hak memberikan kepada Pengguna lisensi yang bersifat:
+
+  (a) tidak eksklusif (non-exclusive),
+  (b) tidak dapat dialihkan (non-transferable),
+  (c) tidak dapat disublisensikan (non-sublicensable),
+  (d) dapat dicabut (revocable),
+
+semata-mata untuk menggunakan Perangkat Lunak bagi keperluan internal
+Pemegang Hak dan operasional/riset kampus Universitas Catur Insan Cendekia
+(UCIC), sesuai dengan ketentuan dalam perjanjian ini.
+
+
+3. PEMBATASAN
+-------------
+Tanpa izin tertulis sebelumnya dari Pemegang Hak, Pengguna DILARANG:
+
+  (a) menyalin, memperbanyak, atau mendistribusikan Perangkat Lunak, baik
+      sebagian maupun seluruhnya, dalam bentuk apa pun;
+  (b) menjual, menyewakan, meminjamkan, melisensikan ulang, atau
+      memindahtangankan Perangkat Lunak kepada pihak ketiga;
+  (c) memodifikasi, mengubah, menerjemahkan, atau membuat karya turunan
+      berdasarkan Perangkat Lunak;
+  (d) melakukan rekayasa balik (reverse engineering), dekompilasi, atau
+      membongkar Perangkat Lunak, kecuali sejauh diizinkan oleh hukum yang
+      berlaku;
+  (e) menghapus, mengaburkan, atau mengubah pemberitahuan hak cipta, merek
+      dagang, atau atribusi lain yang terdapat dalam Perangkat Lunak;
+  (f) menggunakan Perangkat Lunak untuk mengembangkan produk atau layanan
+      yang bersaing dengan Perangkat Lunak;
+  (g) menggunakan Perangkat Lunak untuk tujuan yang melanggar hukum.
+
+
+4. KEPEMILIKAN
+--------------
+Perangkat Lunak dilisensikan, bukan dijual. Pemegang Hak tetap memiliki
+seluruh hak, kepemilikan, dan kepentingan atas karya modifikasi, integrasi,
+aset kustom, dan hak kekayaan intelektual yang terkandung di dalamnya.
+Perjanjian ini tidak memberikan kepada Pengguna hak kepemilikan apa pun atas
+Perangkat Lunak.
+
+
+5. KOMPONEN PIHAK KETIGA
+------------------------
+Perangkat Lunak dibangun di atas dan memuat komponen pihak ketiga yang
+dilisensikan secara terpisah dengan ketentuan masing-masing, antara lain:
+
+  - xiaozhi-esp32 (https://github.com/78/xiaozhi-esp32) — MIT License
+  - ESP-IDF (Espressif IoT Development Framework) — Apache License 2.0
+  - ESP-SR (Espressif Speech Recognition) — Apache License 2.0 / Espressif MIT
+  - LVGL dan esp_lvgl_port — MIT License / Apache License 2.0
+  - esp-wifi-connect (78/esp-wifi-connect) — MIT License
+  - Opus / esp_audio_codec / cJSON — BSD 3-Clause / MIT / Apache License 2.0
+
+Ketentuan lisensi pihak ketiga tersebut tetap berlaku dan tidak dibatalkan
+oleh perjanjian ini. Daftar lengkap terdapat pada berkas NOTICE.
+
+
+6. TANPA JAMINAN
+----------------
+PERANGKAT LUNAK DISEDIAKAN "SEBAGAIMANA ADANYA" (AS IS) TANPA JAMINAN APA PUN,
+BAIK TERSURAT MAUPUN TERSIRAT, TERMASUK NAMUN TIDAK TERBATAS PADA JAMINAN
+KELAYAKAN UNTUK DIPERDAGANGKAN, KESESUAIAN UNTUK TUJUAN TERTENTU, DAN TIDAK
+ADANYA PELANGGARAN HAK PIHAK KETIGA.
+
+Pemegang Hak tidak menjamin bahwa Perangkat Lunak akan berjalan tanpa
+gangguan, bebas dari kesalahan, atau memenuhi seluruh kebutuhan Pengguna.
+Kualitas dan kinerja Perangkat Lunak sepenuhnya menjadi risiko Pengguna.
+
+
+7. PEMBATASAN TANGGUNG JAWAB
+----------------------------
+SEJAUH DIIZINKAN OLEH HUKUM YANG BERLAKU, PEMEGANG HAK TIDAK BERTANGGUNG JAWAB
+ATAS KERUGIAN APA PUN, BAIK LANGSUNG, TIDAK LANGSUNG, INSIDENTAL, KHUSUS,
+MAUPUN KONSEKUENSIAL, TERMASUK KEHILANGAN DATA, KEHILANGAN KEUNTUNGAN, ATAU
+GANGGUAN BISNIS, YANG TIMBUL DARI PENGGUNAAN ATAU KETIDAKMAMPUAN MENGGUNAKAN
+PERANGKAT LUNAK, MESKIPUN TELAH DIBERITAHU TENTANG KEMUNGKINAN KERUGIAN
+TERSEBUT.
+
+
+8. PENGHENTIAN
+--------------
+Perjanjian ini berlaku sampai dihentikan. Hak Pengguna di bawah perjanjian ini
+akan berakhir secara otomatis tanpa pemberitahuan apabila Pengguna melanggar
+salah satu ketentuan di dalamnya. Setelah penghentian, Pengguna wajib
+menghentikan seluruh penggunaan dan menghapus semua salinan Perangkat Lunak
+yang dimilikinya.
+
+
+9. HUKUM YANG BERLAKU
+---------------------
+Perjanjian ini diatur oleh dan ditafsirkan sesuai dengan hukum yang berlaku di
+Republik Indonesia. Setiap sengketa yang timbul dari perjanjian ini menjadi
+yurisdiksi eksklusif pengadilan di Indonesia.
+
+
+10. KONTAK
+----------
+Untuk permohonan lisensi, kerja sama, atau pertanyaan mengenai perjanjian ini:
+
+  Muhammad Arif Triyana
+  Universitas Catur Insan Cendekia (UCIC)
+  Cirebon, Jawa Barat, Indonesia
+  GitHub: https://github.com/hairift
+
+
+DENGAN MENGGUNAKAN PERANGKAT LUNAK INI, PENGGUNA DIANGGAP TELAH MEMBACA,
+MEMAHAMI, DAN MENYETUJUI SELURUH KETENTUAN DALAM PERJANJIAN INI.

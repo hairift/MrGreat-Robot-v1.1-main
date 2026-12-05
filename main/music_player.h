@@ -35,6 +35,7 @@
 // Penyangga byte antar tugas dengan pemblokiran dua arah.
 class MusicRingBuffer {
 public:
+    ~MusicRingBuffer();
     bool Allocate(size_t capacity);
     void Release();
 
@@ -53,7 +54,8 @@ public:
     bool closed();
 
 private:
-    std::vector<uint8_t> data_;
+    uint8_t* data_ = nullptr;
+    size_t capacity_ = 0;
     size_t head_ = 0;
     size_t tail_ = 0;
     size_t size_ = 0;

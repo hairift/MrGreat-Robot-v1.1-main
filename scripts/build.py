@@ -20,6 +20,7 @@ os.chdir(Path(__file__).resolve().parent.parent)
 
 
 _DEFAULT_IDF_VERSION = (6, 0, 2)
+_DEFAULT_LANGUAGE = "en-US"
 
 _LITE_WAKE_WORD_TARGETS = {"esp32c3", "esp32c5", "esp32c6"}
 _AFE_WAKE_WORD_TARGETS = {"esp32s3", "esp32p4", "esp32s31"}
@@ -33,7 +34,7 @@ _WAKE_WORD_TARGETS = (
     "esp32p4",
     "esp32s31",
 )
-_WAKE_WORD_MODEL_PATTERN = re.compile(r"^wn9[sl]?_[a-z0-9_]+$")
+_WAKE_WORD_MODEL_PATTERN = re.compile(r"^wn(?:9[sl]?|10)_[a-z0-9_]+$")
 _ESP_SR_KCONFIG = Path(
     "managed_components/espressif__esp-sr/Kconfig.projbuild"
 )
@@ -294,27 +295,16 @@ def _print_wake_word_list(wake_words: list[dict[str, object]]) -> None:
             f"{str(item['model']):<{model_width}}  "
             f"{str(item['phrase']):<{phrase_width}}  {targets}"
         )
-    print("\nSpecial values: nihaoxiaozhi, disabled")
-
-
-def _enabled_default_wake_word_symbols(target: str) -> list[str]:
-    """Return wake-word models enabled by the project and target defaults."""
-    symbols: list[str] = []
-    for path in (Path("sdkconfig.defaults"), Path(f"sdkconfig.defaults.{target}")):
-        if not path.exists():
-            continue
-        for line in path.read_text(encoding="utf-8").splitlines():
-            match = re.fullmatch(r"(CONFIG_SR_WN_[A-Z0-9_]+)=y", line.strip())
-            if match and match.group(1) not in symbols:
-                symbols.append(match.group(1))
-    return symbols
+    print("\nSpecial values: nihaoxiaozhi, hiesp, disabled")
 
 
 def _board_supports_wake_word(
     target: str,
     sdkconfig_append: list[str],
 ) -> bool:
-    """Return whether one board variant satisfies the wake-word Kconfig deps."""
+    """Respect board opt-outs as well as target and PSRAM requirements."""
+    if _sdkconfig_assignments(sdkconfig_append).get("CONFIG_WAKE_WORD_DISABLED") == "y":
+        return False
     if target in _LITE_WAKE_WORD_TARGETS:
         return True
     if target not in _AFE_WAKE_WORD_TARGETS | {"esp32"}:
@@ -347,15 +337,17 @@ def _wake_word_sdkconfig_options(
             if target in _LITE_WAKE_WORD_TARGETS
             else "wn9_nihaoxiaozhi_tts"
         )
+    elif normalized == "hiesp":
+        normalized = "wn9s_hiesp" if target in _LITE_WAKE_WORD_TARGETS else "wn9_hiesp"
 
-    model_symbols = _enabled_default_wake_word_symbols(target)
-    options = [f"{symbol}=n" for symbol in model_symbols]
-    options.extend([
+    # Every build starts from a fresh sdkconfig. Models default to disabled in
+    # ESP-SR; board and target presets must not select a particular model.
+    options = [
         "CONFIG_WAKE_WORD_DISABLED=n",
         "CONFIG_USE_ESP_WAKE_WORD=n",
         "CONFIG_USE_AFE_WAKE_WORD=n",
         "CONFIG_USE_CUSTOM_WAKE_WORD=n",
-    ])
+    ]
 
     if normalized == "disabled":
         options.append("CONFIG_WAKE_WORD_DISABLED=y")
@@ -366,7 +358,7 @@ def _wake_word_sdkconfig_options(
     if not _WAKE_WORD_MODEL_PATTERN.fullmatch(normalized):
         raise ValueError(
             f"Invalid wake word {wake_word!r}. Use 'disabled', "
-            "'nihaoxiaozhi', or an ESP-SR model name such as "
+            "'nihaoxiaozhi', 'hiesp', or an ESP-SR model name such as "
             "'wn9_jarvis_tts'."
         )
     if target in _LITE_WAKE_WORD_TARGETS and not normalized.startswith("wn9s_"):
@@ -404,11 +396,16 @@ _DYNAMIC_CAMERA_MIRROR_BOARD_CONFIGS = {
     "CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_CAM_M12_ECHO_BASE",
     "CONFIG_BOARD_TYPE_SEEED_STUDIO_SENSECAP_WATCHER",
 }
+_AUTO_CAMERA_ORIENTATION_BOARD_CONFIGS = {
+    # These boards provide sensor-specific defaults while allowing explicit overrides.
+    "CONFIG_BOARD_TYPE_ESP32_S31_KORVO_1",
+}
 _OPTIONAL_CAMERA_ENABLE_SYMBOLS = {
     # ESP-VOCAT only constructs EspVideo when its optional USB UVC transport
     # is enabled. Do not advertise mirror controls for the camera-less default
     # build, but expose them automatically for an explicitly enabled variant.
     "CONFIG_BOARD_TYPE_ESP_VOCAT": "CONFIG_ESP_VIDEO_ENABLE_USB_UVC_VIDEO_DEVICE",
+    "CONFIG_BOARD_TYPE_CYBERAI_VOCAT_V2_0": "CONFIG_ESP_VIDEO_ENABLE_USB_UVC_VIDEO_DEVICE",
 }
 # Match both `new Esp32Camera` and `new (std::nothrow) Esp32Camera` (and EspVideo).
 _COMMON_CAMERA_CONSTRUCTOR_RE = re.compile(
@@ -512,6 +509,7 @@ def _build_option_definitions(
         raise ValueError(f"build {build.get('name')!r} sdkconfig_append must be a string list")
     assignments = _sdkconfig_assignments(sdkconfig_append)
     source = _board_source_text(board)
+    display_symbols = set(re.findall(r"\bCONFIG_(?:OLED|LCD)_[A-Z0-9_]+\b", source))
     definitions: list[dict[str, Any]] = []
 
     network_choice = _kconfig_choice("XIAOZHI_NETWORK_TYPE")
@@ -534,7 +532,16 @@ def _build_option_definitions(
         choice = _kconfig_choice(choice_name)
         if board_config not in choice["board_configs"]:
             continue
-        entries = [entry for entry in choice["entries"] if entry["value"] != "LCD_CUSTOM"]
+        # A shared Kconfig choice can contain panels that this board has not
+        # implemented. Only expose models selected by its own source/config;
+        # fixed-display boards with no model branches need no selector.
+        entries = [
+            entry for entry in choice["entries"]
+            if entry["value"] != "LCD_CUSTOM"
+            and f"CONFIG_{entry['value']}" in display_symbols
+        ]
+        if not entries:
+            continue
         definitions.append({
             "key": "display_model",
             "type": "select",
@@ -613,6 +620,16 @@ def _build_option_definitions(
         )
     )
     if has_common_camera and board_config not in _DYNAMIC_CAMERA_MIRROR_BOARD_CONFIGS:
+        if board_config in _AUTO_CAMERA_ORIENTATION_BOARD_CONFIGS:
+            definitions.append({
+                "key": "camera_orientation",
+                "type": "select",
+                "default": "auto",
+                "choices": [
+                    {"value": "auto", "label": "Sensor default"},
+                    {"value": "manual", "label": "Manual"},
+                ],
+            })
         definitions.extend((
             {"key": "camera_hmirror", "type": "boolean", "default": False},
             {"key": "camera_vflip", "type": "boolean", "default": False},
@@ -662,6 +679,13 @@ def _normalize_build_options(
                 )
         normalized[key] = value
 
+    if (
+        "camera_orientation" in by_key
+        and "camera_orientation" not in requested
+        and {"camera_hmirror", "camera_vflip"}.intersection(requested)
+    ):
+        normalized["camera_orientation"] = "manual"
+
     if normalized.get("display_style") != "default" and "multiline_chat" in normalized:
         normalized["multiline_chat"] = False
     return normalized
@@ -685,13 +709,13 @@ def _build_options_sdkconfig(
 
     if "display_model" in options:
         selected = options["display_model"]
-        for choice in by_key["display_model"]["choices"]:
+        # Clear the entire shared choice, including panels hidden for this
+        # board, so a previous configuration cannot keep an unsupported model.
+        choice_name = (
+            "DISPLAY_LCD_TYPE" if str(selected).startswith("LCD_") else "DISPLAY_OLED_TYPE"
+        )
+        for choice in _kconfig_choice(choice_name)["entries"]:
             result.append(f"CONFIG_{choice['value']}={'y' if choice['value'] == selected else 'n'}")
-        if isinstance(selected, str) and selected.startswith("LCD_"):
-            # LCD_CUSTOM is intentionally not exposed in the cloud UI because
-            # it requires source-level panel configuration, but it is still a
-            # sibling in the Kconfig choice and must be disabled explicitly.
-            result.append("CONFIG_LCD_CUSTOM=n")
 
     if "display_style" in options:
         selected = options["display_style"]
@@ -735,7 +759,9 @@ def _build_options_sdkconfig(
             f"CONFIG_USE_ESP_BLUFI_WIFI_PROVISIONING={'y' if blufi else 'n'}",
         ))
 
-    if "camera_hmirror" in options or "camera_vflip" in options:
+    if options.get("camera_orientation") == "auto":
+        result.append("CONFIG_XIAOZHI_CAMERA_MIRROR_CONFIGURED=n")
+    elif "camera_hmirror" in options or "camera_vflip" in options:
         result.extend((
             "CONFIG_XIAOZHI_CAMERA_MIRROR_CONFIGURED=y",
             f"CONFIG_XIAOZHI_CAMERA_HMIRROR={'y' if options.get('camera_hmirror') else 'n'}",
@@ -1535,8 +1561,8 @@ def build_board(
         config_filename: config.json name (default: config.json)
         name_filter: build["name"] to compile
         create_zip: package merged-binary.bin under releases/ when true
-        language: optional locale such as en-US
-        wake_word: optional ESP-SR model name or "disabled"
+        language: optional locale such as zh-CN; defaults to en-US when omitted
+        wake_word: optional model/alias; otherwise selected from language and board support
         build_options: optional semantic, board-validated option values
     """
     cfg_path = _BOARDS_DIR / Path(board_type) / config_filename
@@ -1610,23 +1636,34 @@ def build_board(
             ([board_type_config], "board selection"),
         ]
         build_option_sdkconfig: list[str] = []
-        selected_language = None
-        selected_wake_word = None
         selected_build_options: Optional[dict[str, object]] = None
-        if language is not None:
-            selected_language, option = _language_sdkconfig_option(language)
-            user_options.append(option)
-            validation_symbols.append(
-                ([option.split("=", 1)[0]], "--language")
+        selected_language, option = _language_sdkconfig_option(
+            _DEFAULT_LANGUAGE if language is None else language
+        )
+        user_options.append(option)
+        validation_symbols.append(
+            ([option.split("=", 1)[0]], "--language")
+        )
+        wake_word_supported = _board_supports_wake_word(target, sdkconfig_append)
+        requested_wake_word = wake_word
+        if requested_wake_word is None:
+            requested_wake_word = "disabled"
+            if wake_word_supported:
+                requested_wake_word = (
+                    "nihaoxiaozhi" if selected_language in {"zh-CN", "zh-TW"} else "hiesp"
+                )
+        (
+            selected_wake_word,
+            wake_word_options,
+            wake_word_symbols,
+        ) = _wake_word_sdkconfig_options(requested_wake_word, target)
+        if selected_wake_word != "disabled" and not wake_word_supported:
+            raise ValueError(
+                f"Wake-word detection is disabled or unsupported for {final_name!r}; "
+                "check the board opt-out and target PSRAM requirements."
             )
-        if wake_word is not None:
-            (
-                selected_wake_word,
-                wake_word_options,
-                wake_word_symbols,
-            ) = _wake_word_sdkconfig_options(wake_word, target)
-            user_options.extend(wake_word_options)
-            validation_symbols.append((wake_word_symbols, "--wake-word"))
+        user_options.extend(wake_word_options)
+        validation_symbols.append((wake_word_symbols, "--wake-word"))
 
         # A build entry may carry semantic defaults to preserve an existing
         # board-specific behavior after it moves out of hardcoded C++.
@@ -1656,10 +1693,8 @@ def build_board(
         print(f"target: {target}")
         if manufacturer:
             print(f"manufacturer: {manufacturer}")
-        if selected_language:
-            print(f"language: {selected_language}")
-        if selected_wake_word:
-            print(f"wake_word: {selected_wake_word}")
+        print(f"language: {selected_language}")
+        print(f"wake_word: {selected_wake_word}")
         if selected_build_options is not None:
             print(
                 "build_options: "
@@ -1769,14 +1804,18 @@ def main(argv: Optional[list[str]] = None) -> None:
     parser.add_argument(
         "--language",
         metavar="LOCALE",
-        help="Firmware language locale, for example zh-CN or en-US",
+        help=(
+            f"Firmware language locale (default: {_DEFAULT_LANGUAGE}), "
+            "for example zh-CN or en-US"
+        ),
     )
     parser.add_argument(
         "--wake-word",
         metavar="MODEL",
         help=(
             "Wake-word model (for example wn9_jarvis_tts), "
-            "'nihaoxiaozhi', or 'disabled'"
+            "'nihaoxiaozhi', 'hiesp', or 'disabled'. Defaults to nihaoxiaozhi "
+            "for zh-CN/zh-TW and hiesp otherwise; disabled on unsupported boards"
         ),
     )
     parser.add_argument(

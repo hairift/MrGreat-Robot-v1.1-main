@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <title>Konfigurasi Jaringan - Mr Great Robot</title>
+    <meta charset="utf-8">
+    <meta name="description" content="Portal konfigurasi jaringan Wi-Fi dan pengaturan lanjutan perangkat Mr Great Robot ESP32-S3 UCIC Cirebon.">
+    <meta http-equiv="Content-Security-Policy" content="referrer no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <style type="text/css">
+/* Hallmark · v2.0.0 · shape: app screen · theme: ucic-cobalt (custom) · posture: restrained · nav: header-brand · footer: credit-line */
+/* critique: Brand-authentic UCIC captive portal with high-contrast light/dark tokens and crisp SVG controls */
+        :root {
+            color-scheme: light dark;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            --bg: #f2f5fb;
+            --surface: #fafcff;
+            --surface-alt: #e9eff8;
+            --border: #c8d4e6;
+            --border-strong: #93a6c4;
+            --text: #0f1b2e;
+            --text-muted: #42526b;
+            --accent: #0d3b8e;
+            --accent-hover: #092c6b;
+            --accent-ink: #f8fbff;
+            --accent-soft: rgba(13, 59, 142, 0.10);
+            --brand-rule: #c99300;
+            --danger: #b42318;
+            --danger-soft: rgba(180, 35, 24, 0.10);
+            --success: #157f3d;
+            --overlay: rgba(15, 27, 46, 0.56);
+            --radius-card: 16px;
+            --radius-control: 12px;
+            --radius-chip: 8px;
+            --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2342526b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0a1220;
+                --surface: #121d32;
+                --surface-alt: #1a2944;
+                --border: #2b3d5c;
+                --border-strong: #465d85;
+                --text: #edf3fc;
+                --text-muted: #a3b4cc;
+                --accent: #63a1ff;
+                --accent-hover: #82b5ff;
+                --accent-ink: #081326;
+                --accent-soft: rgba(99, 161, 255, 0.16);
+                --brand-rule: #e5b322;
+                --danger: #f87171;
+                --danger-soft: rgba(248, 113, 113, 0.16);
+                --success: #4ade80;
+                --overlay: rgba(6, 10, 19, 0.72);
+                --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3b4cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            }
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #0a1220;
+            --surface: #121d32;
+            --surface-alt: #1a2944;
+            --border: #2b3d5c;
+            --border-strong: #465d85;
+            --text: #edf3fc;
+            --text-muted: #a3b4cc;
+            --accent: #63a1ff;
+            --accent-hover: #82b5ff;
+            --accent-ink: #081326;
+            --accent-soft: rgba(99, 161, 255, 0.16);
+            --brand-rule: #e5b322;
+            --danger: #f87171;
+            --danger-soft: rgba(248, 113, 113, 0.16);
+            --success: #4ade80;
+            --overlay: rgba(6, 10, 19, 0.72);
+            --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3b4cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        }
+
+        :root[data-theme="light"] {
+            color-scheme: light;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            min-height: 100%;
+            overflow-x: clip;
+            background-color: var(--bg);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+            padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+            color: var(--text);
+            background-color: var(--bg);
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100dvh;
+        }
+
+        button, select, summary, a[href], input[type="submit"], input[type="checkbox"], label[for] {
+            cursor: pointer;
+        }
+        button:disabled, input:disabled, select:disabled {
+            cursor: not-allowed;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .page {
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Header */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 4px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1 1 200px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex: none;
+            border: 2px solid var(--border);
+            background-color: var(--surface);
+        }
+
+        .brand-copy {
+            min-width: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text);
+            overflow-wrap: break-word;
+            min-width: 0;
+        }
+
+        .brand-sub {
+            margin: 4px 0 0;
+            font-size: 13px;
+            line-height: 1.25;
+            color: var(--text-muted);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: none;
+        }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-control);
+            background-color: var(--surface);
+            color: var(--text);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .theme-btn:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+        }
+        .theme-btn:active {
+            transform: scale(0.97);
+        }
+        .theme-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .language-switch {
+            display: inline-flex;
+            align-items: center;
+        }
+        .language-switch select {
+            width: auto;
+            max-width: 160px;
+            min-height: 44px;
+            padding: 8px 32px 8px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-overflow: ellipsis;
+            background-color: var(--surface);
+            background-position: right 8px center;
+        }
+        [dir="rtl"] .language-switch select {
+            background-position: left 8px center;
+            padding: 8px 12px 8px 32px;
+        }
+
+        /* Main Surface */
+        .card {
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--brand-rule);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            padding: 8px;
+            background-color: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            min-height: 44px;
+            padding: 8px 12px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            border-radius: var(--radius-control);
+            background-color: transparent;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .tab:hover {
+            color: var(--text);
+        }
+        .tab.active {
+            background-color: var(--surface);
+            color: var(--accent);
+            border-color: var(--border);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: var(--surface);
+            color: var(--text);
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-heading {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0 0 12px;
+        }
+
+        #saved_list_container {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Form Elements */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input[type="text"],
+        input[type="url"],
+        input[type="number"],
+        input[type="password"] {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            color: var(--text);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-control);
+            transition: background-color 0.15s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        select {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 36px 12px 12px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            color: var(--text);
+            background-color: var(--surface-alt);
+            background-image: var(--select-arrow);
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-control);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        [dir="rtl"] select {
+            background-position: left 12px center;
+            padding: 12px 12px 12px 36px;
+        }
+
+        input[type="text"]:focus-visible,
+        input[type="url"]:focus-visible,
+        input[type="number"]:focus-visible,
+        input[type="password"]:focus-visible,
+        select:focus-visible {
+            background-color: var(--surface);
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+        }
+
+        .field-group {
+            margin: 0 0 16px;
+        }
+        .field-group-last {
+            margin: 0;
+        }
+
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .password-wrap input {
+            padding-inline-end: 48px;
+        }
+        .password-toggle {
+            position: absolute;
+            inset-inline-end: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: none;
+            border-radius: var(--radius-chip);
+            background-color: transparent;
+            color: var(--text-muted);
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+        .password-toggle:hover {
+            color: var(--text);
+            background-color: var(--accent-soft);
+        }
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius-control);
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 700;
+            transition: background-color 0.15s ease, transform 0.08s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: var(--accent-hover);
+        }
+        input[type="submit"]:active {
+            transform: translateY(1px);
+        }
+        input[type="submit"]:disabled {
+            background-color: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            cursor: not-allowed;
+        }
+
+        .error {
+            color: var(--danger);
+            background-color: var(--danger-soft);
+            border: 1px solid var(--danger);
+            border-radius: var(--radius-control);
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0 0 16px;
+        }
+        .error:empty {
+            display: none;
+        }
+
+        /* Saved Wi-Fi List */
+        #saved_list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        #saved_list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 48px;
+            padding: 4px 8px 4px 12px;
+            background-color: var(--surface-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-control);
+            font-size: 14px;
+        }
+        #saved_list li > span:first-child {
+            font-weight: 600;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .saved-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex: none;
+        }
+        .row-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: var(--radius-chip);
+            background-color: transparent;
+            color: var(--text-muted);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .row-icon-btn:hover {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+        .row-icon-btn.danger:hover {
+            background-color: var(--danger-soft);
+            color: var(--danger);
+        }
+        .row-icon-btn:disabled {
+            background-color: var(--surface-alt);
+            color: var(--text-muted);
+            border-color: var(--border);
+            cursor: not-allowed;
+        }
+        .row-icon-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* AP Scan List */
+        #ap_list {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        #ap_list > p:first-child {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin: 0 0 12px;
+        }
+        #ap_list .scanning {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0;
+        }
+        #ap_list .scanning::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border-strong);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            flex: none;
+            animation: spin 0.8s linear infinite;
+        }
+        #ap_list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 48px;
+            margin-top: 8px;
+            padding: 8px 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-control);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        #ap_list a:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+        }
+        .ap-name {
+            min-width: 0;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .ap-details {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: none;
+            color: var(--text-muted);
+        }
+        .ap-lock {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-muted);
+        }
+        .ap-lock svg {
+            width: 16px;
+            height: 16px;
+        }
+        .signal-bars {
+            direction: ltr;
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 16px;
+            color: var(--accent);
+        }
+        .signal-bars span {
+            width: 4px;
+            background-color: currentColor;
+            opacity: 0.22;
+            border-radius: 1px;
+        }
+        .signal-bars span:nth-child(1) { height: 6px; }
+        .signal-bars span:nth-child(2) { height: 10px; }
+        .signal-bars span:nth-child(3) { height: 15px; }
+        .signal-bars span.active { opacity: 1; }
+
+        /* Advanced Dynamic Groups (esp-wifi-connect v4.0 API) */
+        #advanced-tab { padding-block: 4px 8px; }
+        .advanced-group + .advanced-group { border-block-start: 1px solid var(--border); }
+        .advanced-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 56px;
+            padding: 12px 0;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+            list-style: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .advanced-summary::-webkit-details-marker { display: none; }
+        .advanced-summary::after {
+            content: "";
+            flex: none;
+            width: 8px;
+            height: 8px;
+            margin-inline-end: 4px;
+            border: solid var(--text-muted);
+            border-width: 0 2px 2px 0;
+            transform: rotate(-45deg);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        [dir="rtl"] .advanced-summary::after { transform: rotate(135deg); }
+        .advanced-group[open] > .advanced-summary::after {
+            border-color: var(--accent);
+            transform: rotate(45deg);
+        }
+        .advanced-group-body { padding: 0 0 20px; }
+        .advanced-group-body > .advanced-help { margin: 0 0 16px; }
+        .advanced-field {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+        .advanced-field + .advanced-field { margin-block-start: 16px; }
+        .advanced-field > label,
+        .advanced-field > legend {
+            margin: 0 0 8px;
+            padding: 0;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .advanced-field .advanced-control {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-control);
+            background-color: var(--surface-alt);
+            color: var(--text);
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.4;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .advanced-field select.advanced-control { padding-inline-end: 36px; }
+        .advanced-control[type="number"] { -moz-appearance: textfield; }
+        .advanced-control[type="number"]::-webkit-inner-spin-button,
+        .advanced-control[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        textarea.advanced-control { resize: vertical; }
+        textarea.advanced-control[readonly] {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+        .advanced-switch-row:not([hidden]) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            min-height: 44px;
+            gap: 0 16px;
+        }
+        .advanced-switch-row > label { margin: 0; padding-block: 8px; }
+        .advanced-switch-row > small { grid-column: 1 / -1; }
+        .advanced-field input.advanced-switch {
+            position: relative;
+            width: 48px;
+            height: 28px;
+            padding: 0;
+            margin: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            background-color: var(--border-strong);
+            -webkit-appearance: none;
+            appearance: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .advanced-switch::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            inset-inline-start: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--surface);
+            transition: transform 0.15s ease;
+        }
+        .advanced-field input.advanced-switch:checked {
+            border-color: var(--accent);
+            background-color: var(--accent);
+        }
+        .advanced-switch:checked::before {
+            transform: translateX(20px);
+        }
+        [dir="rtl"] .advanced-switch:checked::before {
+            transform: translateX(-20px);
+        }
+        .advanced-choice { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+        .advanced-help {
+            display: block;
+            margin: 8px 0 0;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .advanced-field-error,
+        .advanced-feedback {
+            margin-block-start: 8px;
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .advanced-field-error { display: block; }
+        .advanced-feedback[data-saved] { color: var(--success); }
+        .advanced-feedback:empty,
+        .advanced-field-error:empty { display: none; }
+        .advanced-field [aria-invalid="true"] { border-color: var(--danger); }
+        .advanced-copy {
+            min-height: 44px;
+            margin-block-start: 8px;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-chip);
+            background-color: var(--surface);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .advanced-copy:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+        }
+        .advanced-copy:disabled {
+            background-color: var(--surface-alt);
+            color: var(--text-muted);
+            border-color: var(--border);
+            cursor: not-allowed;
+        }
+        .advanced-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 0 8px;
+            border-block-start: 1px solid var(--border);
+        }
+        .advanced-footer .advanced-feedback { margin: 0; margin-inline-end: auto; }
+        .advanced-footer input[type="submit"] {
+            width: auto;
+            min-width: 112px;
+            min-height: 44px;
+            padding: 8px 20px;
+        }
+        .advanced-footer input[type="submit"]:disabled {
+            border: 1px solid var(--border);
+            background-color: var(--surface-alt);
+            color: var(--text-muted);
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            flex: none;
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 4px 8px 0;
+        }
+        .app-footer p {
+            margin: 0;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: var(--overlay);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .loading-overlay.show { display: flex; }
+        .loading-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 24px 32px;
+            border-radius: var(--radius-card);
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .loading-spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        .loading-text {
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 400px) {
+            .brand-title { font-size: 16px; }
+            .brand-sub { font-size: 12px; }
+            .brand-logo { width: 40px; height: 40px; }
+            .tab-content { padding: 16px; }
+            .language-switch select { max-width: 108px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay" role="alert" aria-live="assertive">
+        <div class="loading-content">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <div class="loading-text" data-lang="connecting">Menghubungkan…</div>
+        </div>
+    </div>
+
+    <div class="page">
+        <header class="app-header">
+            <div class="brand">
+                <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYCAMAAABGS8AGAAABgFBMVEVVX2LWrBxcqtRY0OM8p9kfJS0HBw5Xxd2dlF2xkiL20S1fss1PstwRJDtYyNtt2eH4315TlKaQssmWaVSRciWkzOTOz9JfGRfupJU3kLBHrt4/v/8WMVZvpa0xd8JtcnIAAP82W2h/f//inmplWjEPD1+ZpJ82Rk8Af/8iVZYSHTAXaHf////nx6VVVap/qmp8hF8IPoKscnIeMUOdoqc/f7//qqqBKyZmzJn/f3/MaF//AP//AAB/fwAAAADy+/1Ix+tT0+dBtu35yRdBrOtY090YW6o+tOpPhbEQSY3+1BgCAgIxV3IkZa+1xtUrSG4PJ08A//8TOW1UZnEzZo9GeqoeYrMtWYxLdpba5u0ZVJY2dq4kPGbM2uSqucXj7O8/v79XmMcnN05Dao9Vqv8YQ3k1Znaap7ONmqdTpdBTlbQNGDE2d4xup8tVqqqkqa3N19pteYVvdnNV//9c4e+Rlpg2hqqGjJYwRll1hJCvtLcFAQBqlrIcM1VOxOWoiiVFAiyDAAAAgHRSTlP+//fs/vtdYf///yRiCZUe//3////+/////5gE6Qv/BAHvAv//AwijAv+gBgH/Awb//wSy/wQD/wUC/wEBAgD//v7+//7+//7+/////v7//v8B/v/+/v/+/v/+/v////8E/v/8A/7////+/v/+/QP/////A//+/v/5/v8w//yw/z9Cyd4AAArqSURBVHjatZmJX9rYFscji2xaxfU5al1au/fN+vb3AokYbjQkgQQSQFBAdhDFqrj2X59zE5Ys2Jl25p1PRXqTfD35neXe3BDk/8mI33dafPv05OL4+OLkdDv+Z4HjJ6sn5hEYiP9R8PaxjgjMBDxTHrCZmYD+5463vx0cv8DUgMfz6AyDUWD4t/PR4wkMD389OH4BHzOeR40YNhr+76PG/gL6KfAmYF8B1co0wB8964De/DowhGvd47RQw+FKK0oZHHdi9OlXgOMn4K3TSg1TLu/EyyvzDXi+J8enyDgw+DBlw1Jhiq7M7u/6CJfxEOWcGu/0GPAxuf4sbHO3FXQRH2d3d/cnXrrMR56tk6u/AwxRC9hVcBEvuR9mgauRafO9OAPkxW+C429Ij91dWpr97J3172q2v1CxnjBFvol/Gfw+/t9nNmyYqrzw+2d3B2YTI0w9I+PxL4E3Nr9/tHPDru7srt8/Ai+4bKF9/Cm+8TT4Q3z90Z4N0fCKd+QuaDyx0HJZ0dTjK7PPhCl9/2X394rodreIj/79IXfhJeH1dlu0pSYf/2NKaCN4lbTqS7kk7+ys3+9bWPDtYvT+7sJL7wsYmX0hrVBWnY/Hg1fJKSt3hein2P7E54UJTV6fX3fePzvfspw9ZSQThnqzc+chxfb3dfQugCd8mLqPbXff75VtWXdiB2/HA9awXXlnJ7DtGiKHvZ7wfcbm87+w+BwOQBlYwSekNXD1rhekBYKRDE77JiYg9fwTvoXPxIr5ku9GLhNDrsfCpYugp37XZtsfiAPFzZkuog1i9MHv31iFcFS8NqTV9v2EsYvSdJg+ffPeBD6xZRqHgl6/hh7H1+/Eq2a5lREWbCSGDp6Jz1jnCpRlGNnrm/d6cQrvW6TQgqoyDJPlHH0VdDAdiG8bwFaHqauSi4nFGOH2KBRKd+Z9E7qPmp8QNa/38tIrJdgYk0q2wvTI45HLGnibtCrMOZhUihEAq1neO+/D2eDzfV7wXt7m9NGz83KMec65MJnuW5QOkBtD8LHd4ecAPjwLjSyX74Dlz9KGsRDBxlLK1UAH3eV+/WFwfPOVcc6g6pVikmFi7HXot+wMXI61KAOXDjvWNzf74AtTDlP1HiJizNtUWXN4ye1O24CE+1b/woEDAmTGCBzt57IONipBVUpZARxhJJ3RPSCs3C7hPtDlV5lYiisJRjKE70IHx8l1oxLOisLiO2TP8ZVVIkQcnJm5R+5Q5+BS+3rOpmJlGXG6s1Htl2MdkBh8Ss4YHQ5yGTaRAvClftMd90HHDM4fdIj+bdywqVS5rCjY5T6Xhrw41cCrZolXhD64qoEPwG7M4A4ec2tfryEtyuWMAskcHYBB5NW+xyaJ5bIN3DWDLy1gNqPI4ahR5BMMjpP/BImH6z+qwvbBtafA1RH4XAdnuLBWHPRA5E0Ab5Az+pqaGoIzidhA4y6GVM3gWzxGDIOXYJWMgj0eOo2Lj9BiNzQMLis6+GYIsWUFjOnVQ0CBJliWBSlAYmP0CChAjwm8IiZYEdJY0HHugzF5DOB0PytijKgo5VZ4GDvA4xLRwJ8MZMohJhJiRmsUR09U3hEkYUg/TDAZkWVFF20GH2vgZwYwkCsiC+dehpb+AvZ0n/gIR5dCt3B7iYQw0lcHr9rBYBVRTAghDfzxt8AhYQ3QK3TUiP7uCTDV6DVvxtOO+CNbP0qIV6OqA4sA+Hgs2Ek5mzUrsda5vJwnlpetkZSauNMPVIj2PR4PBp3d15aIXS/3zQLmJcBGTdgvgT9tdRdzZsDyP5bnwZZvzcN5ySCCbq6hxh4rGNBcjTeTu8svwP5tqu6jPH897BLREXiQFR5qb8+qhZO75pdMgfoFOzxvmpjyfIcb5S9EDfCRCAb/rV/Se3sWNDSOllTlc0Z07vbWNLvyef6Sc9GjuoB/ERcG6yUNTWhvHJkKVrpV/iw9Nu3SZzzPdyS5n76DPhFxAZiOBKBl4jnv704NbJMD0NJ1nudzaRP9SKPma1IFJ4RB4YhutOOVPufBXPppbxwZ0PWWdFO7BQ5/ltNNg3Zq54TsosOG/jDk4vrQGj2OnnNvz4rut/1PDq5ZJIjrWq2qWa123SV67iKsMmlTokWGRo+mppm9kZnIlKMliOVyQhTd510J7PzcDY0kUU4IrXo/z6JYjojRArBm05dYr/oiG8B7GEw1OCWWYctsQkyc57Eg/Dl8ZWHkrcJdhQcFFzVxHafx/oIFas85zmOqxWVTDJNh17hrQSyCu1JxTbgh1lhWW8DKfazZY62gdfAgk63oivycwfa2xvNVCfQAFYgqz18KDPw95nmJ05PC4rG2rNCliP9k0GJvkG1bJVh7A0KBrpvOLc3Vbm6CUDNQ6WcKTF3gMyZbIgfJ9r+4YRnr+WQGw2dL8xe4uTH1ofR9lmlXxMSNaPU8AH+AdawFDHHr63A2rvJyinbwuXIFHcIkRGR9c+QxrhEL2alzU4nO+KnkFlYI4DWs581cesr4qEDGP2wEjTIDvFLGMjJCKJdNgmXbFrIWwBTLgRYGLC2/7+8uDJ9MJ3tB56d+z4Af51YzA+usH6XQIqtZ0gI+/xGebN42e8aSo696k9Yn05n3ayrXcDoBDgKDxMVik00xa9chnmUymQyLcMz0tYRmNVjUZJrFYhaTXVpny5bVtfczFvAOOS0nhUql1QhS4Di1JRyKTZjY8xisEAyLcnOaDRfJIptoioeCgD2NFLIyxwlInrY//e+Q7+4dWXQYrHAtpzNYFA6B3BRzIEVGIhQW8feIn0PD3MsV4ejhoQDtqA7Q4CG6Kty/Izfs+xUbpFvJ1AuoHlO5YAW4h4cPzeIRgCUv4WVRei43t8jnhyIXmw/4HIHLckG5gAr1jOIecU1bN3c9R91RajjmYlJRB7vhAWeR9c4TExWUzufzVT6fHzR9ya2Di5I8V0AluFS4G791s0NOCjFZDTYQSgpNQD+I+CFhkf3B5/NyKF3N/1IFeFozvK4XHw6Fw6aQbDQaqirHhMmndrGmgdxGkLSoUVCLReFBdFcxWCIIiYPg5Ws8tPt8rVa7r/GhTtEtCsWi2mjAJdlsG7jTT+27AflmsVBoJAtzi/diETolSJqWYYnPsnOh9BEYfKTxz1Eozz3AKfeLc4UkQoXFoJlr2SkEcqndxnUGJ7ubLZXH2Ysymdicraj5ktx0g2qQSsm2Q7ZwrXubQOYasVg25rhX2g8VYlFvZmMaXGhJ4h7ayr0jls3GCpyVa9uNxeRCva4gB0J1scc/vT5eIsQCgtOUet1h59r3j6fJu7VkIRtD9SQqJHqdp7i3vYQDJQsomy0kH+5s3DE73nDKz43FdjtbUEFrlagdjVl/V4mSI6uWGtl2e7HxM2nnPvFWYZJrt1GmkFTvUVY9v1myiHB9rmbRvZp0sKjdNqfvl8FvyLvXqJ1s3cdQqVRCiJMMq+JbyGkYllHyXgWJX9+R27//PQjc2eSaipREIsO+TagFVJaWBrlQRgV1TWAziYSSRGuT42T40psbaKuT7wSkyqiOFCgA9KBtX9w8oHoQBgpIVpHwblI78evfjt29LkEB1GW1VJYLHDQkgnPI5ZIq11FSLYEI5IdvezuGw/huSy3JqtJwOkqXl7IDCkeVS+oWdpaMf/P7vL9qfk++ft3rBQW01UsKNz1i6/Xk3fDgt7+BHFx+dzcJdndnGf5D70ynd0wR+rAz/ee9jNVngp2dP/0t79fbr2gfpndbFIyuAAAAAElFTkSuQmCC" width="48" height="48" fetchpriority="high" alt="Logo Mr Great Robot">
+                <div class="brand-copy">
+                    <h1 class="brand-title">Mr Great Robot</h1>
+                    <p class="brand-sub" id="brand_subtitle">Konfigurasi Wi-Fi Perangkat UCIC</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Ganti tema terang atau gelap">
+                    <svg id="themeIconSun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+
+                <div class="language-switch">
+                    <select id="language" onchange="changeLanguage()" aria-label="Pilih bahasa">
+                        <option value="ar-SA">العربية</option>
+            <option value="bg-BG">Български</option>
+            <option value="ca-ES">Català</option>
+            <option value="cs-CZ">Čeština</option>
+            <option value="da-DK">Dansk</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="el-GR">Ελληνικά</option>
+            <option value="en-US">English</option>
+            <option value="es-ES">Español</option>
+            <option value="fa-IR">فارسی</option>
+            <option value="fi-FI">Suomi</option>
+            <option value="fil-PH">Filipino</option>
+            <option value="fr-FR">Français</option>
+            <option value="he-IL">עברית</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="hr-HR">Hrvatski</option>
+            <option value="hu-HU">Magyar</option>
+            <option value="id-ID">Bahasa Indonesia</option>
+            <option value="it-IT">Italiano</option>
+            <option value="ja-JP">日本語</option>
+            <option value="ko-KR">한국어</option>
+            <option value="ms-MY">Bahasa Melayu</option>
+            <option value="nb-NO">Norsk</option>
+            <option value="nl-NL">Nederlands</option>
+            <option value="pl-PL">Polski</option>
+            <option value="pt-PT">Português</option>
+            <option value="ro-RO">Română</option>
+            <option value="ru-RU">Русский</option>
+            <option value="sk-SK">Slovenčina</option>
+            <option value="sl-SI">Slovenščina</option>
+            <option value="sr-RS">Српски</option>
+            <option value="sv-SE">Svenska</option>
+            <option value="th-TH">ไทย</option>
+            <option value="tr-TR">Türkçe</option>
+            <option value="uk-UA">Українська</option>
+            <option value="vi-VN">Tiếng Việt</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main class="card">
+            <div class="tabs" role="tablist">
+                <button type="button" role="tab" id="tab-btn-wifi" aria-selected="true" aria-controls="wifi-tab" class="tab active" onclick="switchTab('wifi')" data-lang="wifi_tab">Konfigurasi Wi-Fi</button>
+                <button type="button" role="tab" id="tab-btn-advanced" aria-selected="false" aria-controls="advanced-tab" class="tab" onclick="switchTab('advanced')" data-lang="advanced_tab">Lanjutan</button>
+            </div>
+
+            <div id="wifi-tab" role="tabpanel" aria-labelledby="tab-btn-wifi" class="tab-content active">
+                <section id="saved_list_container" style="display: none;">
+                    <h2 class="section-heading" data-lang="saved_wifi">Wi-Fi Tersimpan</h2>
+                    <ul id="saved_list"></ul>
+                </section>
+
+                <section>
+                    <h2 class="section-heading" data-lang="new_wifi">Hubungkan Wi-Fi</h2>
+                    <p class="error" id="error" role="alert"></p>
+                    <form action="/submit" method="post" autocomplete="off" onsubmit="submitForm(event)">
+                        <div class="field-group">
+                            <label for="ssid" data-lang="ssid">Nama Wi-Fi:</label>
+                            <input type="text" id="ssid" name="ssid" autocomplete="off" autocapitalize="none" spellcheck="false" dir="auto" required readonly>
+                        </div>
+                        <div class="field-group">
+                            <label for="password" data-lang="password">Kata sandi:</label>
+                            <div class="password-wrap">
+                                <input type="password" id="password" name="password" autocomplete="off" dir="auto">
+                                <button type="button" class="password-toggle" id="togglePassword" onclick="togglePasswordVisibility()" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                                    <svg id="eyeShow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    <svg id="eyeHide" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/>
+                                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"/>
+                                        <line x1="1" y1="1" x2="23" y2="23"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="field-group field-group-last">
+                            <input type="submit" value="Hubungkan" id="button" data-lang-value="connect">
+                        </div>
+                    </form>
+                    <div id="ap_list" aria-live="polite"></div>
+                </section>
+            </div>
+
+            <div id="advanced-tab" role="tabpanel" aria-labelledby="tab-btn-advanced" class="tab-content">
+                <div id="advanced-load-error" class="advanced-feedback" role="status"></div>
+                <form id="advanced-form" autocomplete="off" novalidate hidden>
+                    <div id="advanced-groups"></div>
+                    <div class="advanced-footer">
+                        <div id="advanced-feedback" class="advanced-feedback" role="status"></div>
+                        <input id="advanced-save" type="submit" value="Simpan" data-lang-value="save" disabled>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>© 2026 Muhammad Arif Triyana | Mr Great Robot</p>
+        </footer>
+    </div>
+
+    <script src="/advanced.js"></script>
+    <script type="text/javascript">
+        const button = document.getElementById('button');
+        const ssid = document.getElementById('ssid');
+        let support5G = false;
+
+        function currentTheme() {
+            const saved = localStorage.getItem('preferred_theme');
+            if (saved === 'light' || saved === 'dark') return saved;
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const sun = document.getElementById('themeIconSun');
+            const moon = document.getElementById('themeIconMoon');
+            if (sun && moon) {
+                sun.style.display = theme === 'dark' ? 'block' : 'none';
+                moon.style.display = theme === 'dark' ? 'none' : 'block';
+            }
+        }
+
+        function toggleTheme() {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('preferred_theme', next);
+            applyTheme(next);
+        }
+
+        function togglePasswordVisibility() {
+            const pwd = document.getElementById('password');
+            const btn = document.getElementById('togglePassword');
+            const show = pwd.type === 'password';
+            pwd.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+            document.getElementById('eyeShow').style.display = show ? 'none' : 'block';
+            document.getElementById('eyeHide').style.display = show ? 'block' : 'none';
+        }
+
+        const ICON_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
+        const ICON_REMOVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+        const ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        const ICON_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 3.5 9A14 14 0 0 1 12 21a14 14 0 0 1-3.5-9A14 14 0 0 1 12 3z"/></svg>';
+
+        const translations = {
+            'ar-SA': {
+                title: 'تكوين الشبكة',
+                saved_wifi: 'Wi-Fi المحفوظة',
+                new_wifi: 'Wi-Fi جديد',
+                ssid: 'اسم Wi-Fi:',
+                password: 'كلمة المرور:',
+                connect: 'اتصال',
+                connecting: 'جارٍ الاتصال...',
+                select_wifi: 'اختر شبكة Wi-Fi بتردد 2.4 غيغاهرتز:',
+                select_wifi_5g: 'اختر شبكة Wi-Fi:',
+                signal_strong: 'إشارة قوية',
+                signal_fair: 'إشارة متوسطة',
+                signal_weak: 'إشارة ضعيفة',
+                signal_unknown: 'قوة الإشارة غير معروفة',
+                scanning: 'جارٍ المسح...',
+                wifi_tab: 'تكوين Wi-Fi',
+                advanced_tab: 'خيارات متقدمة',
+                save: 'حفظ',
+                settings_saved: 'تم الحفظ',
+                config_success: 'تم التكوين بنجاح!',
+                save_failed: 'تعذّر الحفظ. حاول مجددًا.',
+                connection_failed: 'تعذّر الاتصال بشبكة Wi-Fi. تحقّق من الاسم وكلمة المرور.',
+                invalid_ssid: 'يجب ألا يتجاوز اسم Wi-Fi ‏32 بايت.'
+            },
+            'bg-BG': {
+                title: 'Конфигурация на мрежата',
+                saved_wifi: 'Запазени Wi-Fi',
+                new_wifi: 'Нов Wi-Fi',
+                ssid: 'Име на Wi-Fi:',
+                password: 'Парола:',
+                connect: 'Свързване',
+                connecting: 'Свързване...',
+                select_wifi: 'Изберете Wi-Fi на 2,4 GHz:',
+                select_wifi_5g: 'Изберете Wi-Fi:',
+                signal_strong: 'Силен сигнал',
+                signal_fair: 'Среден сигнал',
+                signal_weak: 'Слаб сигнал',
+                signal_unknown: 'Неизвестна сила на сигнала',
+                scanning: 'Сканиране...',
+                wifi_tab: 'Конфигурация на Wi-Fi',
+                advanced_tab: 'Разширени',
+                save: 'Запазване',
+                settings_saved: 'Запазено',
+                config_success: 'Конфигурацията е успешна!',
+                save_failed: 'Запазването е неуспешно. Опитайте отново.',
+                connection_failed: 'Няма връзка с Wi-Fi. Проверете името и паролата.',
+                invalid_ssid: 'Името на Wi-Fi може да е до 32 байта.'
+            },
+            'ca-ES': {
+                title: 'Configuració de xarxa',
+                saved_wifi: 'Wi-Fi desats',
+                new_wifi: 'Nou Wi-Fi',
+                ssid: 'Nom del Wi-Fi:',
+                password: 'Contrasenya:',
+                connect: 'Connectar',
+                connecting: 'Connectant...',
+                select_wifi: 'Tria una xarxa Wi-Fi de 2,4 GHz:',
+                select_wifi_5g: 'Tria una xarxa Wi-Fi:',
+                signal_strong: 'Senyal fort',
+                signal_fair: 'Senyal mitjà',
+                signal_weak: 'Senyal feble',
+                signal_unknown: 'Intensitat desconeguda',
+                scanning: 'Escanejant...',
+                wifi_tab: 'Configuració Wi-Fi',
+                advanced_tab: 'Avançat',
+                save: 'Desar',
+                settings_saved: 'Desat',
+                config_success: 'Configuració completada correctament!',
+                save_failed: 'No s\'ha pogut desar. Torna-ho a provar.',
+                connection_failed: 'No s\'ha pogut connectar al Wi-Fi. Comprova el nom i la contrasenya.',
+                invalid_ssid: 'El nom del Wi-Fi pot tenir com a màxim 32 bytes.'
+            },
+            'cs-CZ': {
+                title: 'Konfigurace sítě',
+                saved_wifi: 'Uložené Wi-Fi',
+                new_wifi: 'Nové Wi-Fi',
+                ssid: 'Název Wi-Fi:',
+                password: 'Heslo:',
+                connect: 'Připojit',
+                connecting: 'Připojování...',
+                select_wifi: 'Vyberte Wi-Fi v pásmu 2,4 GHz:',
+                select_wifi_5g: 'Vyberte Wi-Fi:',
+                signal_strong: 'Silný signál',
+                signal_fair: 'Střední signál',
+                signal_weak: 'Slabý signál',
+                signal_unknown: 'Síla signálu není známa',
+                scanning: 'Skenování...',
+                wifi_tab: 'Konfigurace Wi-Fi',
+                advanced_tab: 'Pokročilé',
+                save: 'Uložit',
+                settings_saved: 'Uloženo',
+                config_success: 'Konfigurace byla úspěšná!',
+                save_failed: 'Uložení se nezdařilo. Zkuste to znovu.',
+                connection_failed: 'Připojení k Wi-Fi se nezdařilo. Zkontrolujte název a heslo.',
+                invalid_ssid: 'Název Wi-Fi může mít nejvýše 32 bajtů.'
+            },
+            'da-DK': {
+                title: 'Netværkskonfiguration',
+                saved_wifi: 'Gemte Wi-Fi',
+                new_wifi: 'Ny Wi-Fi',
+                ssid: 'Wi-Fi-navn:',
+                password: 'Adgangskode:',
+                connect: 'Forbind',
+                connecting: 'Forbinder...',
+                select_wifi: 'Vælg et 2,4 GHz Wi-Fi:',
+                select_wifi_5g: 'Vælg et Wi-Fi:',
+                signal_strong: 'Stærkt signal',
+                signal_fair: 'Middel signal',
+                signal_weak: 'Svagt signal',
+                signal_unknown: 'Ukendt signalstyrke',
+                scanning: 'Scanner...',
+                wifi_tab: 'Wi-Fi-konfiguration',
+                advanced_tab: 'Avanceret',
+                save: 'Gem',
+                settings_saved: 'Gemt',
+                config_success: 'Konfigurationen lykkedes!',
+                save_failed: 'Kunne ikke gemme. Prøv igen.',
+                connection_failed: 'Kunne ikke oprette Wi-Fi-forbindelse. Kontrollér navn og adgangskode.',
+                invalid_ssid: 'Wi-Fi-navnet må højst fylde 32 byte.'
+            },
+            'de-DE': {
+                title: 'Netzwerk-Konfiguration',
+                saved_wifi: 'Gespeicherte Wi-Fi-Verbindungen',
+                new_wifi: 'Neue Wi-Fi-Verbindung',
+                ssid: 'WLAN-Name:',
+                password: 'Passwort:',
+                connect: 'Verbinden',
+                connecting: 'Verbindung wird hergestellt...',
+                select_wifi: '2,4-GHz-WLAN auswählen:',
+                select_wifi_5g: 'WLAN auswählen:',
+                signal_strong: 'Starkes Signal',
+                signal_fair: 'Mittleres Signal',
+                signal_weak: 'Schwaches Signal',
+                signal_unknown: 'Signalstärke unbekannt',
+                scanning: 'Scanne...',
+                wifi_tab: 'Wi-Fi-Konfiguration',
+                advanced_tab: 'Erweitert',
+                save: 'Speichern',
+                settings_saved: 'Gespeichert',
+                config_success: 'Konfiguration erfolgreich!',
+                save_failed: 'Speichern fehlgeschlagen. Erneut versuchen.',
+                connection_failed: 'WLAN-Verbindung fehlgeschlagen. Name und Passwort prüfen.',
+                invalid_ssid: 'Der WLAN-Name darf maximal 32 Byte lang sein.'
+            },
+            'el-GR': {
+                title: 'Διαμόρφωση δικτύου',
+                saved_wifi: 'Αποθηκευμένα Wi-Fi',
+                new_wifi: 'Νέο Wi-Fi',
+                ssid: 'Όνομα Wi-Fi:',
+                password: 'Κωδικός πρόσβασης:',
+                connect: 'Σύνδεση',
+                connecting: 'Σύνδεση...',
+                select_wifi: 'Επιλέξτε Wi-Fi 2,4 GHz:',
+                select_wifi_5g: 'Επιλέξτε Wi-Fi:',
+                signal_strong: 'Ισχυρό σήμα',
+                signal_fair: 'Μέτριο σήμα',
+                signal_weak: 'Ασθενές σήμα',
+                signal_unknown: 'Άγνωστη ισχύς σήματος',
+                scanning: 'Σάρωση...',
+                wifi_tab: 'Διαμόρφωση Wi-Fi',
+                advanced_tab: 'Για προχωρημένους',
+                save: 'Αποθήκευση',
+                settings_saved: 'Αποθηκεύτηκε',
+                config_success: 'Η διαμόρφωση ολοκληρώθηκε με επιτυχία!',
+                save_failed: 'Η αποθήκευση απέτυχε. Δοκιμάστε ξανά.',
+                connection_failed: 'Η σύνδεση Wi-Fi απέτυχε. Ελέγξτε το όνομα και τον κωδικό.',
+                invalid_ssid: 'Το όνομα Wi-Fi μπορεί να έχει έως 32 byte.'
+            },
+            'en-US': {
+                title: 'Network Configuration',
+                saved_wifi: 'Saved Wi-Fi',
+                new_wifi: 'New Wi-Fi',
+                ssid: 'Wi-Fi name:',
+                password: 'Password:',
+                connect: 'Connect',
+                connecting: 'Connecting...',
+                select_wifi: 'Choose a 2.4 GHz Wi-Fi:',
+                select_wifi_5g: 'Choose a Wi-Fi:',
+                signal_strong: 'Strong signal',
+                signal_fair: 'Fair signal',
+                signal_weak: 'Weak signal',
+                signal_unknown: 'Signal unavailable',
+                scanning: 'Scanning...',
+                wifi_tab: 'Wi-Fi Config',
+                advanced_tab: 'Advanced',
+                save: 'Save',
+                settings_saved: 'Saved',
+                config_success: 'Configuration successful!',
+                save_failed: 'Could not save. Try again.',
+                connection_failed: 'Could not connect to Wi-Fi. Check the name and password.',
+                invalid_ssid: 'The Wi-Fi name must be at most 32 bytes.'
+            },
+            'es-ES': {
+                title: 'Configuración de red',
+                saved_wifi: 'Wi-Fi guardados',
+                new_wifi: 'Nuevo Wi-Fi',
+                ssid: 'Nombre de Wi-Fi:',
+                password: 'Contraseña:',
+                connect: 'Conectar',
+                connecting: 'Conectando...',
+                select_wifi: 'Elige una red Wi-Fi de 2,4 GHz:',
+                select_wifi_5g: 'Elige una red Wi-Fi:',
+                signal_strong: 'Señal fuerte',
+                signal_fair: 'Señal media',
+                signal_weak: 'Señal débil',
+                signal_unknown: 'Intensidad desconocida',
+                scanning: 'Escaneando...',
+                wifi_tab: 'Configuración Wi-Fi',
+                advanced_tab: 'Avanzado',
+                save: 'Guardar',
+                settings_saved: 'Guardado',
+                config_success: '¡Configuración exitosa!',
+                save_failed: 'No se ha podido guardar. Inténtalo de nuevo.',
+                connection_failed: 'No se ha podido conectar al Wi-Fi. Comprueba el nombre y la contraseña.',
+                invalid_ssid: 'El nombre de Wi-Fi puede tener como máximo 32 bytes.'
+            },
+            'fa-IR': {
+                title: 'پیکربندی شبکه',
+                saved_wifi: 'Wi-Fi ذخیره شده',
+                new_wifi: 'Wi-Fi جدید',
+                ssid: 'نام Wi-Fi:',
+                password: 'رمز عبور:',
+                connect: 'اتصال',
+                connecting: 'در حال اتصال...',
+                select_wifi: 'یک شبکهٔ Wi-Fi با فرکانس 2.4 گیگاهرتز انتخاب کنید:',
+                select_wifi_5g: 'یک شبکهٔ Wi-Fi انتخاب کنید:',
+                signal_strong: 'سیگنال قوی',
+                signal_fair: 'سیگنال متوسط',
+                signal_weak: 'سیگنال ضعیف',
+                signal_unknown: 'قدرت سیگنال نامشخص',
+                scanning: 'در حال اسکن...',
+                wifi_tab: 'پیکربندی Wi-Fi',
+                advanced_tab: 'پیشرفته',
+                save: 'ذخیره',
+                settings_saved: 'ذخیره شد',
+                config_success: 'پیکربندی با موفقیت انجام شد!',
+                save_failed: 'ذخیره نشد. دوباره تلاش کنید.',
+                connection_failed: 'اتصال به Wi-Fi برقرار نشد. نام و گذرواژه را بررسی کنید.',
+                invalid_ssid: 'نام Wi-Fi باید حداکثر 32 بایت باشد.'
+            },
+            'fi-FI': {
+                title: 'Verkon määritys',
+                saved_wifi: 'Tallennetut Wi-Fi',
+                new_wifi: 'Uusi Wi-Fi',
+                ssid: 'Wi-Fi-verkon nimi:',
+                password: 'Salasana:',
+                connect: 'Yhdistä',
+                connecting: 'Yhdistetään...',
+                select_wifi: 'Valitse 2,4 GHz:n Wi-Fi-verkko:',
+                select_wifi_5g: 'Valitse Wi-Fi-verkko:',
+                signal_strong: 'Vahva signaali',
+                signal_fair: 'Kohtalainen signaali',
+                signal_weak: 'Heikko signaali',
+                signal_unknown: 'Signaalin voimakkuus ei tiedossa',
+                scanning: 'Etsitään...',
+                wifi_tab: 'Wi-Fi-määritys',
+                advanced_tab: 'Lisäasetukset',
+                save: 'Tallenna',
+                settings_saved: 'Tallennettu',
+                config_success: 'Määritys onnistui!',
+                save_failed: 'Tallennus epäonnistui. Yritä uudelleen.',
+                connection_failed: 'Wi-Fi-yhteys epäonnistui. Tarkista nimi ja salasana.',
+                invalid_ssid: 'Wi-Fi-verkon nimi saa olla enintään 32 tavua.'
+            },
+            'fil-PH': {
+                title: 'Pagsasaayos ng Network',
+                saved_wifi: 'Naka-save na Wi-Fi',
+                new_wifi: 'Bagong Wi-Fi',
+                ssid: 'Pangalan ng Wi-Fi:',
+                password: 'Password:',
+                connect: 'Kumonekta',
+                connecting: 'Kumukonekta...',
+                select_wifi: 'Pumili ng 2.4 GHz Wi-Fi:',
+                select_wifi_5g: 'Pumili ng Wi-Fi:',
+                signal_strong: 'Malakas na signal',
+                signal_fair: 'Katamtamang signal',
+                signal_weak: 'Mahinang signal',
+                signal_unknown: 'Hindi alam ang lakas ng signal',
+                scanning: 'Nag-scan...',
+                wifi_tab: 'Pagsasaayos ng Wi-Fi',
+                advanced_tab: 'Advanced',
+                save: 'I-save',
+                settings_saved: 'Na-save',
+                config_success: 'Matagumpay ang configuration!',
+                save_failed: 'Hindi na-save. Subukang muli.',
+                connection_failed: 'Hindi makakonekta sa Wi-Fi. Suriin ang pangalan at password.',
+                invalid_ssid: 'Hindi dapat lumampas sa 32 byte ang pangalan ng Wi-Fi.'
+            },
+            'fr-FR': {
+                title: 'Configuration réseau',
+                saved_wifi: 'Wi-Fi enregistrés',
+                new_wifi: 'Nouveau Wi-Fi',
+                ssid: 'Nom du Wi-Fi :',
+                password: 'Mot de passe:',
+                connect: 'Connecter',
+                connecting: 'Connexion en cours...',
+                select_wifi: 'Choisissez un Wi-Fi 2,4 GHz :',
+                select_wifi_5g: 'Choisissez un Wi-Fi :',
+                signal_strong: 'Signal fort',
+                signal_fair: 'Signal moyen',
+                signal_weak: 'Signal faible',
+                signal_unknown: 'Puissance du signal inconnue',
+                scanning: 'Analyse en cours...',
+                wifi_tab: 'Configuration Wi-Fi',
+                advanced_tab: 'Avancé',
+                save: 'Enregistrer',
+                settings_saved: 'Enregistré',
+                config_success: 'Configuration réussie !',
+                save_failed: 'Échec de l\'enregistrement. Réessayez.',
+                connection_failed: 'Connexion Wi-Fi impossible. Vérifiez le nom et le mot de passe.',
+                invalid_ssid: 'Le nom du Wi-Fi ne doit pas dépasser 32 octets.'
+            },
+            'he-IL': {
+                title: 'הגדרות רשת',
+                saved_wifi: 'Wi-Fi שמורים',
+                new_wifi: 'Wi-Fi חדש',
+                ssid: 'שם רשת Wi-Fi:',
+                password: 'סיסמה:',
+                connect: 'התחבר',
+                connecting: 'מתחבר...',
+                select_wifi: 'בחרו רשת Wi-Fi בתדר 2.4 GHz:',
+                select_wifi_5g: 'בחרו רשת Wi-Fi:',
+                signal_strong: 'אות חזק',
+                signal_fair: 'אות בינוני',
+                signal_weak: 'אות חלש',
+                signal_unknown: 'עוצמת האות לא ידועה',
+                scanning: 'סורק...',
+                wifi_tab: 'הגדרות Wi-Fi',
+                advanced_tab: 'מתקדם',
+                save: 'שמור',
+                settings_saved: 'נשמר',
+                config_success: 'ההגדרה הושלמה בהצלחה!',
+                save_failed: 'השמירה נכשלה. נסו שוב.',
+                connection_failed: 'החיבור ל־Wi-Fi נכשל. בדקו את שם הרשת והסיסמה.',
+                invalid_ssid: 'שם רשת ה־Wi-Fi מוגבל ל־32 בתים.'
+            },
+            'hi-IN': {
+                title: 'नेटवर्क कॉन्फ़िगरेशन',
+                saved_wifi: 'सहेजे गए Wi-Fi',
+                new_wifi: 'नया Wi-Fi',
+                ssid: 'Wi-Fi का नाम:',
+                password: 'पासवर्ड:',
+                connect: 'कनेक्ट करें',
+                connecting: 'कनेक्ट हो रहा है...',
+                select_wifi: '2.4 GHz Wi-Fi चुनें:',
+                select_wifi_5g: 'Wi-Fi चुनें:',
+                signal_strong: 'मज़बूत सिग्नल',
+                signal_fair: 'मध्यम सिग्नल',
+                signal_weak: 'कमज़ोर सिग्नल',
+                signal_unknown: 'सिग्नल की शक्ति अज्ञात है',
+                scanning: 'स्कैन कर रहा है...',
+                wifi_tab: 'Wi-Fi कॉन्फ़िगरेशन',
+                advanced_tab: 'उन्नत',
+                save: 'सहेजें',
+                settings_saved: 'सहेजा गया',
+                config_success: 'कॉन्फ़िगरेशन सफल!',
+                save_failed: 'सहेजा नहीं जा सका। फिर कोशिश करें।',
+                connection_failed: 'Wi-Fi से कनेक्ट नहीं हो सका। नाम और पासवर्ड जाँचें।',
+                invalid_ssid: 'Wi-Fi का नाम अधिकतम 32 बाइट का होना चाहिए।'
+            },
+            'hr-HR': {
+                title: 'Konfiguracija mreže',
+                saved_wifi: 'Spremljene Wi-Fi mreže',
+                new_wifi: 'Nova Wi-Fi mreža',
+                ssid: 'Naziv Wi-Fi mreže:',
+                password: 'Lozinka:',
+                connect: 'Poveži',
+                connecting: 'Povezivanje...',
+                select_wifi: 'Odaberite Wi-Fi na 2,4 GHz:',
+                select_wifi_5g: 'Odaberite Wi-Fi:',
+                signal_strong: 'Jak signal',
+                signal_fair: 'Srednji signal',
+                signal_weak: 'Slab signal',
+                signal_unknown: 'Nepoznata jačina signala',
+                scanning: 'Skeniranje...',
+                wifi_tab: 'Konfiguracija Wi-Fi',
+                advanced_tab: 'Napredno',
+                save: 'Spremi',
+                settings_saved: 'Spremljeno',
+                config_success: 'Konfiguracija uspješna!',
+                save_failed: 'Spremanje nije uspjelo. Pokušajte ponovno.',
+                connection_failed: 'Povezivanje s Wi-Fi mrežom nije uspjelo. Provjerite naziv i lozinku.',
+                invalid_ssid: 'Naziv Wi-Fi mreže može imati najviše 32 bajta.'
+            },
+            'hu-HU': {
+                title: 'Hálózati konfiguráció',
+                saved_wifi: 'Mentett Wi-Fi hálózatok',
+                new_wifi: 'Új Wi-Fi hálózat',
+                ssid: 'Wi-Fi-hálózat neve:',
+                password: 'Jelszó:',
+                connect: 'Csatlakozás',
+                connecting: 'Csatlakozás...',
+                select_wifi: 'Válasszon 2,4 GHz-es Wi-Fi-t:',
+                select_wifi_5g: 'Válasszon Wi-Fi-t:',
+                signal_strong: 'Erős jel',
+                signal_fair: 'Közepes jel',
+                signal_weak: 'Gyenge jel',
+                signal_unknown: 'Ismeretlen jelerősség',
+                scanning: 'Keresés...',
+                wifi_tab: 'Wi-Fi konfiguráció',
+                advanced_tab: 'Speciális',
+                save: 'Mentés',
+                settings_saved: 'Mentve',
+                config_success: 'Sikeres konfiguráció!',
+                save_failed: 'A mentés sikertelen. Próbálja újra.',
+                connection_failed: 'A Wi-Fi-kapcsolat sikertelen. Ellenőrizze a nevet és a jelszót.',
+                invalid_ssid: 'A Wi-Fi-hálózat neve legfeljebb 32 bájt lehet.'
+            },
+            'id-ID': {
+                title: 'Konfigurasi Jaringan',
+                saved_wifi: 'Wi-Fi Tersimpan',
+                new_wifi: 'Wi-Fi Baru',
+                ssid: 'Nama Wi-Fi:',
+                password: 'Kata Sandi:',
+                connect: 'Hubungkan',
+                connecting: 'Menghubungkan...',
+                select_wifi: 'Pilih Wi-Fi 2,4 GHz:',
+                select_wifi_5g: 'Pilih Wi-Fi:',
+                signal_strong: 'Sinyal kuat',
+                signal_fair: 'Sinyal sedang',
+                signal_weak: 'Sinyal lemah',
+                signal_unknown: 'Kekuatan sinyal tidak diketahui',
+                scanning: 'Memindai...',
+                wifi_tab: 'Konfigurasi Wi-Fi',
+                advanced_tab: 'Lanjutan',
+                save: 'Simpan',
+                settings_saved: 'Tersimpan',
+                config_success: 'Konfigurasi berhasil!',
+                save_failed: 'Gagal menyimpan. Coba lagi.',
+                connection_failed: 'Gagal terhubung ke Wi-Fi. Periksa nama dan kata sandi.',
+                invalid_ssid: 'Nama Wi-Fi maksimal 32 byte.'
+            },
+            'it-IT': {
+                title: 'Configurazione di rete',
+                saved_wifi: 'Wi-Fi salvate',
+                new_wifi: 'Nuova Wi-Fi',
+                ssid: 'Nome Wi-Fi:',
+                password: 'Password:',
+                connect: 'Connetti',
+                connecting: 'Connessione in corso...',
+                select_wifi: 'Scegli una rete Wi-Fi a 2,4 GHz:',
+                select_wifi_5g: 'Scegli una rete Wi-Fi:',
+                signal_strong: 'Segnale forte',
+                signal_fair: 'Segnale medio',
+                signal_weak: 'Segnale debole',
+                signal_unknown: 'Intensità del segnale sconosciuta',
+                scanning: 'Scansione in corso...',
+                wifi_tab: 'Configurazione Wi-Fi',
+                advanced_tab: 'Avanzate',
+                save: 'Salva',
+                settings_saved: 'Salvato',
+                config_success: 'Configurazione riuscita!',
+                save_failed: 'Salvataggio non riuscito. Riprova.',
+                connection_failed: 'Connessione Wi-Fi non riuscita. Controlla il nome e la password.',
+                invalid_ssid: 'Il nome Wi-Fi non può superare 32 byte.'
+            },
+            'ja-JP': {
+                title: 'ネットワーク設定',
+                saved_wifi: '保存済みのWi-Fi',
+                new_wifi: '新しいWi-Fi',
+                ssid: 'Wi-Fi 名:',
+                password: 'パスワード:',
+                connect: '接続',
+                connecting: '接続中...',
+                select_wifi: '2.4 GHz の Wi-Fi を選択:',
+                select_wifi_5g: 'Wi-Fi を選択:',
+                signal_strong: '電波が強い',
+                signal_fair: '電波は中程度',
+                signal_weak: '電波が弱い',
+                signal_unknown: '電波強度が不明',
+                scanning: 'スキャン中...',
+                wifi_tab: 'Wi-Fi設定',
+                advanced_tab: '詳細設定',
+                save: '保存',
+                settings_saved: '保存しました',
+                config_success: '設定が完了しました！',
+                save_failed: '保存できませんでした。もう一度お試しください。',
+                connection_failed: 'Wi-Fi に接続できませんでした。名前とパスワードを確認してください。',
+                invalid_ssid: 'Wi-Fi 名は 32 バイト以内にしてください。'
+            },
+            'ko-KR': {
+                title: '네트워크 구성',
+                saved_wifi: '저장된 Wi-Fi',
+                new_wifi: '새 Wi-Fi',
+                ssid: 'Wi-Fi 이름:',
+                password: '비밀번호:',
+                connect: '연결',
+                connecting: '연결 중...',
+                select_wifi: '2.4 GHz Wi-Fi 선택:',
+                select_wifi_5g: 'Wi-Fi 선택:',
+                signal_strong: '강한 신호',
+                signal_fair: '보통 신호',
+                signal_weak: '약한 신호',
+                signal_unknown: '신호 세기를 알 수 없음',
+                scanning: '스캔 중...',
+                wifi_tab: 'Wi-Fi 구성',
+                advanced_tab: '고급',
+                save: '저장',
+                settings_saved: '저장됨',
+                config_success: '설정이 완료되었습니다!',
+                save_failed: '저장하지 못했습니다. 다시 시도하세요.',
+                connection_failed: 'Wi-Fi에 연결하지 못했습니다. 이름과 비밀번호를 확인하세요.',
+                invalid_ssid: 'Wi-Fi 이름은 최대 32바이트여야 합니다.'
+            },
+            'ms-MY': {
+                title: 'Konfigurasi Rangkaian',
+                saved_wifi: 'Wi-Fi Tersimpan',
+                new_wifi: 'Wi-Fi Baharu',
+                ssid: 'Nama Wi-Fi:',
+                password: 'Kata Laluan:',
+                connect: 'Sambung',
+                connecting: 'Menyambung...',
+                select_wifi: 'Pilih Wi-Fi 2.4 GHz:',
+                select_wifi_5g: 'Pilih Wi-Fi:',
+                signal_strong: 'Isyarat kuat',
+                signal_fair: 'Isyarat sederhana',
+                signal_weak: 'Isyarat lemah',
+                signal_unknown: 'Kekuatan isyarat tidak diketahui',
+                scanning: 'Mengimbas...',
+                wifi_tab: 'Konfigurasi Wi-Fi',
+                advanced_tab: 'Lanjutan',
+                save: 'Simpan',
+                settings_saved: 'Disimpan',
+                config_success: 'Konfigurasi berjaya!',
+                save_failed: 'Gagal menyimpan. Cuba lagi.',
+                connection_failed: 'Gagal menyambung ke Wi-Fi. Semak nama dan kata laluan.',
+                invalid_ssid: 'Nama Wi-Fi mestilah tidak melebihi 32 bait.'
+            },
+            'nb-NO': {
+                title: 'Nettverkskonfigurasjon',
+                saved_wifi: 'Lagrede Wi-Fi',
+                new_wifi: 'Nytt Wi-Fi',
+                ssid: 'Wi-Fi-navn:',
+                password: 'Passord:',
+                connect: 'Koble til',
+                connecting: 'Kobler til...',
+                select_wifi: 'Velg et 2,4 GHz Wi-Fi:',
+                select_wifi_5g: 'Velg et Wi-Fi:',
+                signal_strong: 'Sterkt signal',
+                signal_fair: 'Middels signal',
+                signal_weak: 'Svakt signal',
+                signal_unknown: 'Ukjent signalstyrke',
+                scanning: 'Skanner...',
+                wifi_tab: 'Wi-Fi-konfigurasjon',
+                advanced_tab: 'Avansert',
+                save: 'Lagre',
+                settings_saved: 'Lagret',
+                config_success: 'Konfigurasjonen var vellykket!',
+                save_failed: 'Kunne ikke lagre. Prøv igjen.',
+                connection_failed: 'Kunne ikke koble til Wi-Fi. Kontroller navn og passord.',
+                invalid_ssid: 'Wi-Fi-navnet kan være på maksimalt 32 byte.'
+            },
+            'nl-NL': {
+                title: 'Netwerkconfiguratie',
+                saved_wifi: 'Opgeslagen Wi-Fi',
+                new_wifi: 'Nieuwe Wi-Fi',
+                ssid: 'Wi-Fi-naam:',
+                password: 'Wachtwoord:',
+                connect: 'Verbinden',
+                connecting: 'Verbinden...',
+                select_wifi: 'Kies een 2,4 GHz-wifinetwerk:',
+                select_wifi_5g: 'Kies een wifinetwerk:',
+                signal_strong: 'Sterk signaal',
+                signal_fair: 'Gemiddeld signaal',
+                signal_weak: 'Zwak signaal',
+                signal_unknown: 'Signaalsterkte onbekend',
+                scanning: 'Scannen...',
+                wifi_tab: 'Wi-Fi-configuratie',
+                advanced_tab: 'Geavanceerd',
+                save: 'Opslaan',
+                settings_saved: 'Opgeslagen',
+                config_success: 'Configuratie gelukt!',
+                save_failed: 'Opslaan mislukt. Probeer het opnieuw.',
+                connection_failed: 'Verbinden met Wi-Fi mislukt. Controleer de naam en het wachtwoord.',
+                invalid_ssid: 'De Wi-Fi-naam mag maximaal 32 bytes lang zijn.'
+            },
+            'pl-PL': {
+                title: 'Konfiguracja sieci',
+                saved_wifi: 'Zapisane Wi-Fi',
+                new_wifi: 'Nowe Wi-Fi',
+                ssid: 'Nazwa Wi-Fi:',
+                password: 'Hasło:',
+                connect: 'Połącz',
+                connecting: 'Łączenie...',
+                select_wifi: 'Wybierz Wi-Fi w paśmie 2,4 GHz:',
+                select_wifi_5g: 'Wybierz Wi-Fi:',
+                signal_strong: 'Silny sygnał',
+                signal_fair: 'Średni sygnał',
+                signal_weak: 'Słaby sygnał',
+                signal_unknown: 'Nieznana siła sygnału',
+                scanning: 'Skanowanie...',
+                wifi_tab: 'Konfiguracja Wi-Fi',
+                advanced_tab: 'Zaawansowane',
+                save: 'Zapisz',
+                settings_saved: 'Zapisano',
+                config_success: 'Konfiguracja zakończona sukcesem!',
+                save_failed: 'Nie udało się zapisać. Spróbuj ponownie.',
+                connection_failed: 'Nie udało się połączyć z Wi-Fi. Sprawdź nazwę i hasło.',
+                invalid_ssid: 'Nazwa Wi-Fi może mieć najwyżej 32 bajty.'
+            },
+            'pt-PT': {
+                title: 'Configuração de rede',
+                saved_wifi: 'Wi-Fi guardadas',
+                new_wifi: 'Nova Wi-Fi',
+                ssid: 'Nome da rede Wi-Fi:',
+                password: 'Palavra-passe:',
+                connect: 'Ligar',
+                connecting: 'A ligar...',
+                select_wifi: 'Escolha uma rede Wi-Fi de 2,4 GHz:',
+                select_wifi_5g: 'Escolha uma rede Wi-Fi:',
+                signal_strong: 'Sinal forte',
+                signal_fair: 'Sinal médio',
+                signal_weak: 'Sinal fraco',
+                signal_unknown: 'Intensidade do sinal desconhecida',
+                scanning: 'A procurar...',
+                wifi_tab: 'Configuração Wi-Fi',
+                advanced_tab: 'Avançado',
+                save: 'Guardar',
+                settings_saved: 'Guardado',
+                config_success: 'Configuração bem-sucedida!',
+                save_failed: 'Não foi possível guardar. Tente novamente.',
+                connection_failed: 'Não foi possível ligar ao Wi-Fi. Verifique o nome e a palavra-passe.',
+                invalid_ssid: 'O nome da rede Wi-Fi pode ter, no máximo, 32 bytes.'
+            },
+            'ro-RO': {
+                title: 'Configurare rețea',
+                saved_wifi: 'Wi-Fi salvate',
+                new_wifi: 'Wi-Fi nou',
+                ssid: 'Nume Wi-Fi:',
+                password: 'Parolă:',
+                connect: 'Conectare',
+                connecting: 'Se conectează...',
+                select_wifi: 'Alegeți o rețea Wi-Fi de 2,4 GHz:',
+                select_wifi_5g: 'Alegeți o rețea Wi-Fi:',
+                signal_strong: 'Semnal puternic',
+                signal_fair: 'Semnal mediu',
+                signal_weak: 'Semnal slab',
+                signal_unknown: 'Intensitate necunoscută',
+                scanning: 'Se scanează...',
+                wifi_tab: 'Configurare Wi-Fi',
+                advanced_tab: 'Avansat',
+                save: 'Salvare',
+                settings_saved: 'Salvat',
+                config_success: 'Configurare reușită!',
+                save_failed: 'Salvarea a eșuat. Încercați din nou.',
+                connection_failed: 'Conectarea la Wi-Fi a eșuat. Verificați numele și parola.',
+                invalid_ssid: 'Numele Wi-Fi poate avea cel mult 32 de octeți.'
+            },
+            'ru-RU': {
+                title: 'Настройка сети',
+                saved_wifi: 'Сохраненные Wi-Fi',
+                new_wifi: 'Новая Wi-Fi',
+                ssid: 'Имя Wi-Fi:',
+                password: 'Пароль:',
+                connect: 'Подключить',
+                connecting: 'Подключение...',
+                select_wifi: 'Выберите Wi-Fi 2,4 ГГц:',
+                select_wifi_5g: 'Выберите Wi-Fi:',
+                signal_strong: 'Сильный сигнал',
+                signal_fair: 'Средний сигнал',
+                signal_weak: 'Слабый сигнал',
+                signal_unknown: 'Уровень сигнала неизвестен',
+                scanning: 'Сканирование...',
+                wifi_tab: 'Настройка Wi-Fi',
+                advanced_tab: 'Дополнительно',
+                save: 'Сохранить',
+                settings_saved: 'Сохранено',
+                config_success: 'Настройка успешно завершена!',
+                save_failed: 'Не удалось сохранить. Повторите попытку.',
+                connection_failed: 'Не удалось подключиться к Wi-Fi. Проверьте имя и пароль.',
+                invalid_ssid: 'Имя Wi-Fi должно занимать не более 32 байт.'
+            },
+            'sk-SK': {
+                title: 'Konfigurácia siete',
+                saved_wifi: 'Uložené Wi-Fi',
+                new_wifi: 'Nové Wi-Fi',
+                ssid: 'Názov Wi-Fi:',
+                password: 'Heslo:',
+                connect: 'Pripojiť',
+                connecting: 'Pripájanie...',
+                select_wifi: 'Vyberte Wi-Fi v pásme 2,4 GHz:',
+                select_wifi_5g: 'Vyberte Wi-Fi:',
+                signal_strong: 'Silný signál',
+                signal_fair: 'Stredný signál',
+                signal_weak: 'Slabý signál',
+                signal_unknown: 'Neznáma sila signálu',
+                scanning: 'Skenovanie...',
+                wifi_tab: 'Konfigurácia Wi-Fi',
+                advanced_tab: 'Pokročilé',
+                save: 'Uložiť',
+                settings_saved: 'Uložené',
+                config_success: 'Konfigurácia bola úspešná!',
+                save_failed: 'Uloženie zlyhalo. Skúste to znova.',
+                connection_failed: 'Pripojenie k Wi-Fi zlyhalo. Skontrolujte názov a heslo.',
+                invalid_ssid: 'Názov Wi-Fi môže mať najviac 32 bajtov.'
+            },
+            'sl-SI': {
+                title: 'Konfiguracija omrežja',
+                saved_wifi: 'Shranjeni Wi-Fi',
+                new_wifi: 'Nov Wi-Fi',
+                ssid: 'Ime Wi-Fi:',
+                password: 'Geslo:',
+                connect: 'Poveži',
+                connecting: 'Povezovanje...',
+                select_wifi: 'Izberite omrežje Wi-Fi 2,4 GHz:',
+                select_wifi_5g: 'Izberite omrežje Wi-Fi:',
+                signal_strong: 'Močan signal',
+                signal_fair: 'Srednje močan signal',
+                signal_weak: 'Šibek signal',
+                signal_unknown: 'Neznana moč signala',
+                scanning: 'Iskanje...',
+                wifi_tab: 'Konfiguracija Wi-Fi',
+                advanced_tab: 'Napredno',
+                save: 'Shrani',
+                settings_saved: 'Shranjeno',
+                config_success: 'Konfiguracija uspešna!',
+                save_failed: 'Shranjevanje ni uspelo. Poskusite znova.',
+                connection_failed: 'Povezava z Wi-Fi ni uspela. Preverite ime in geslo.',
+                invalid_ssid: 'Ime Wi-Fi ima lahko največ 32 bajtov.'
+            },
+            'sr-RS': {
+                title: 'Конфигурација мреже',
+                saved_wifi: 'Сачуване Wi-Fi мреже',
+                new_wifi: 'Нова Wi-Fi мрежа',
+                ssid: 'Назив Wi-Fi мреже:',
+                password: 'Лозинка:',
+                connect: 'Повежи',
+                connecting: 'Повезивање...',
+                select_wifi: 'Изаберите Wi-Fi на 2,4 GHz:',
+                select_wifi_5g: 'Изаберите Wi-Fi:',
+                signal_strong: 'Јак сигнал',
+                signal_fair: 'Средњи сигнал',
+                signal_weak: 'Слаб сигнал',
+                signal_unknown: 'Непозната јачина сигнала',
+                scanning: 'Скенирање...',
+                wifi_tab: 'Конфигурација Wi-Fi',
+                advanced_tab: 'Напредно',
+                save: 'Сачувај',
+                settings_saved: 'Сачувано',
+                config_success: 'Конфигурација је успешна!',
+                save_failed: 'Чување није успело. Покушајте поново.',
+                connection_failed: 'Повезивање на Wi-Fi није успело. Проверите назив и лозинку.',
+                invalid_ssid: 'Назив Wi-Fi мреже може имати највише 32 бајта.'
+            },
+            'sv-SE': {
+                title: 'Nätverkskonfiguration',
+                saved_wifi: 'Sparade Wi-Fi',
+                new_wifi: 'Nytt Wi-Fi',
+                ssid: 'Wi-Fi-namn:',
+                password: 'Lösenord:',
+                connect: 'Anslut',
+                connecting: 'Ansluter...',
+                select_wifi: 'Välj ett 2,4 GHz-Wi-Fi:',
+                select_wifi_5g: 'Välj ett Wi-Fi:',
+                signal_strong: 'Stark signal',
+                signal_fair: 'Medelstark signal',
+                signal_weak: 'Svag signal',
+                signal_unknown: 'Okänd signalstyrka',
+                scanning: 'Söker...',
+                wifi_tab: 'Wi-Fi-konfiguration',
+                advanced_tab: 'Avancerat',
+                save: 'Spara',
+                settings_saved: 'Sparat',
+                config_success: 'Konfigurationen lyckades!',
+                save_failed: 'Det gick inte att spara. Försök igen.',
+                connection_failed: 'Det gick inte att ansluta till Wi-Fi. Kontrollera namn och lösenord.',
+                invalid_ssid: 'Wi-Fi-namnet får vara högst 32 byte.'
+            },
+            'th-TH': {
+                title: 'การกำหนดค่าเครือข่าย',
+                saved_wifi: 'Wi-Fi ที่บันทึกไว้',
+                new_wifi: 'Wi-Fi ใหม่',
+                ssid: 'ชื่อ Wi-Fi:',
+                password: 'รหัสผ่าน:',
+                connect: 'เชื่อมต่อ',
+                connecting: 'กำลังเชื่อมต่อ...',
+                select_wifi: 'เลือก Wi-Fi ย่าน 2.4 GHz:',
+                select_wifi_5g: 'เลือก Wi-Fi:',
+                signal_strong: 'สัญญาณแรง',
+                signal_fair: 'สัญญาณปานกลาง',
+                signal_weak: 'สัญญาณอ่อน',
+                signal_unknown: 'ไม่ทราบความแรงของสัญญาณ',
+                scanning: 'กำลังสแกน...',
+                wifi_tab: 'การกำหนดค่า Wi-Fi',
+                advanced_tab: 'ขั้นสูง',
+                save: 'บันทึก',
+                settings_saved: 'บันทึกแล้ว',
+                config_success: 'กำหนดค่าสำเร็จ!',
+                save_failed: 'บันทึกไม่สำเร็จ โปรดลองอีกครั้ง',
+                connection_failed: 'เชื่อมต่อ Wi-Fi ไม่สำเร็จ ตรวจสอบชื่อและรหัสผ่าน',
+                invalid_ssid: 'ชื่อ Wi-Fi ต้องไม่เกิน 32 ไบต์'
+            },
+            'tr-TR': {
+                title: 'Ağ Yapılandırması',
+                saved_wifi: 'Kaydedilmiş Wi-Fi',
+                new_wifi: 'Yeni Wi-Fi',
+                ssid: 'Wi-Fi adı:',
+                password: 'Şifre:',
+                connect: 'Bağlan',
+                connecting: 'Bağlanıyor...',
+                select_wifi: '2,4 GHz Wi-Fi seçin:',
+                select_wifi_5g: 'Wi-Fi seçin:',
+                signal_strong: 'Güçlü sinyal',
+                signal_fair: 'Orta sinyal',
+                signal_weak: 'Zayıf sinyal',
+                signal_unknown: 'Sinyal gücü bilinmiyor',
+                scanning: 'Taranıyor...',
+                wifi_tab: 'Wi-Fi Yapılandırması',
+                advanced_tab: 'Gelişmiş',
+                save: 'Kaydet',
+                settings_saved: 'Kaydedildi',
+                config_success: 'Yapılandırma başarılı!',
+                save_failed: 'Kaydedilemedi. Tekrar deneyin.',
+                connection_failed: 'Wi-Fi\'ye bağlanılamadı. Adı ve parolayı kontrol edin.',
+                invalid_ssid: 'Wi-Fi adı en fazla 32 bayt olmalıdır.'
+            },
+            'uk-UA': {
+                title: 'Налаштування мережі',
+                saved_wifi: 'Збережені Wi-Fi',
+                new_wifi: 'Нова Wi-Fi',
+                ssid: 'Назва Wi-Fi:',
+                password: 'Пароль:',
+                connect: 'Підключити',
+                connecting: 'Підключення...',
+                select_wifi: 'Виберіть Wi-Fi 2,4 ГГц:',
+                select_wifi_5g: 'Виберіть Wi-Fi:',
+                signal_strong: 'Сильний сигнал',
+                signal_fair: 'Середній сигнал',
+                signal_weak: 'Слабкий сигнал',
+                signal_unknown: 'Рівень сигналу невідомий',
+                scanning: 'Сканування...',
+                wifi_tab: 'Налаштування Wi-Fi',
+                advanced_tab: 'Додатково',
+                save: 'Зберегти',
+                settings_saved: 'Збережено',
+                config_success: 'Налаштування успішно завершено!',
+                save_failed: 'Не вдалося зберегти. Спробуйте ще раз.',
+                connection_failed: 'Не вдалося підключитися до Wi-Fi. Перевірте назву та пароль.',
+                invalid_ssid: 'Назва Wi-Fi має займати не більше 32 байтів.'
+            },
+            'vi-VN': {
+                title: 'Cấu hình mạng',
+                saved_wifi: 'Wi-Fi đã lưu',
+                new_wifi: 'Wi-Fi mới',
+                ssid: 'Tên Wi-Fi:',
+                password: 'Mật khẩu:',
+                connect: 'Kết nối',
+                connecting: 'Đang kết nối...',
+                select_wifi: 'Chọn Wi-Fi 2,4 GHz:',
+                select_wifi_5g: 'Chọn Wi-Fi:',
+                signal_strong: 'Tín hiệu mạnh',
+                signal_fair: 'Tín hiệu trung bình',
+                signal_weak: 'Tín hiệu yếu',
+                signal_unknown: 'Chưa rõ cường độ tín hiệu',
+                scanning: 'Đang quét...',
+                wifi_tab: 'Cấu hình Wi-Fi',
+                advanced_tab: 'Tùy chọn nâng cao',
+                save: 'Lưu',
+                settings_saved: 'Đã lưu',
+                config_success: 'Cấu hình thành công!',
+                save_failed: 'Không lưu được. Hãy thử lại.',
+                connection_failed: 'Không kết nối được Wi-Fi. Kiểm tra tên và mật khẩu.',
+                invalid_ssid: 'Tên Wi-Fi không được vượt quá 32 byte.'
+            },
+            'zh-CN': {
+                title: '网络配置',
+                saved_wifi: '已保存的 Wi-Fi',
+                new_wifi: '新的 Wi-Fi',
+                ssid: 'Wi-Fi 名称:',
+                password: '密码:',
+                connect: '连接',
+                connecting: '正在连接...',
+                select_wifi: '选择 2.4GHz Wi-Fi:',
+                select_wifi_5g: '选择 Wi-Fi:',
+                signal_strong: '信号强',
+                signal_fair: '信号中等',
+                signal_weak: '信号弱',
+                signal_unknown: '信号强度未知',
+                scanning: '扫描中...',
+                wifi_tab: 'Wi-Fi 配置',
+                advanced_tab: '高级选项',
+                save: '保存',
+                settings_saved: '已保存',
+                config_success: '配置成功！',
+                save_failed: '保存失败，请重试。',
+                connection_failed: '连接 Wi-Fi 失败，请检查名称和密码。',
+                invalid_ssid: 'Wi-Fi 名称最多为 32 字节。'
+            },
+            'zh-TW': {
+                title: '網路設定',
+                saved_wifi: '已儲存的 Wi-Fi',
+                new_wifi: '新的 Wi-Fi',
+                ssid: 'Wi-Fi 名稱:',
+                password: '密碼:',
+                connect: '連接',
+                connecting: '正在連接...',
+                select_wifi: '選擇 2.4GHz Wi-Fi:',
+                select_wifi_5g: '選擇 Wi-Fi:',
+                signal_strong: '訊號強',
+                signal_fair: '訊號中等',
+                signal_weak: '訊號弱',
+                signal_unknown: '訊號強度未知',
+                scanning: '掃描中...',
+                wifi_tab: 'Wi-Fi 設定',
+                advanced_tab: '進階選項',
+                save: '儲存',
+                settings_saved: '已儲存',
+                config_success: '設定成功！',
+                save_failed: '儲存失敗，請重試。',
+                connection_failed: '連線 Wi-Fi 失敗，請檢查名稱和密碼。',
+                invalid_ssid: 'Wi-Fi 名稱最多為 32 位元組。'
+            }
+        };
+
+        // ========== Language Mapping ==========
+        // Maps browser language codes to supported language codes
+        const languageMap = {
+            // Arabic
+            'ar': 'ar-SA', 'ar-SA': 'ar-SA', 'ar-EG': 'ar-SA', 'ar-AE': 'ar-SA',
+            // Bulgarian
+            'bg': 'bg-BG', 'bg-BG': 'bg-BG',
+            // Catalan
+            'ca': 'ca-ES', 'ca-ES': 'ca-ES',
+            // Czech
+            'cs': 'cs-CZ', 'cs-CZ': 'cs-CZ',
+            // Danish
+            'da': 'da-DK', 'da-DK': 'da-DK',
+            // German
+            'de': 'de-DE', 'de-DE': 'de-DE', 'de-AT': 'de-DE', 'de-CH': 'de-DE',
+            // Greek
+            'el': 'el-GR', 'el-GR': 'el-GR',
+            // English
+            'en': 'en-US', 'en-US': 'en-US', 'en-GB': 'en-US', 'en-CA': 'en-US', 'en-AU': 'en-US',
+            // Spanish
+            'es': 'es-ES', 'es-ES': 'es-ES', 'es-MX': 'es-ES', 'es-AR': 'es-ES',
+            // Persian
+            'fa': 'fa-IR', 'fa-IR': 'fa-IR',
+            // Finnish
+            'fi': 'fi-FI', 'fi-FI': 'fi-FI',
+            // Filipino
+            'fil': 'fil-PH', 'fil-PH': 'fil-PH', 'tl': 'fil-PH',
+            // French
+            'fr': 'fr-FR', 'fr-FR': 'fr-FR', 'fr-CA': 'fr-FR', 'fr-BE': 'fr-FR',
+            // Hebrew
+            'he': 'he-IL', 'he-IL': 'he-IL', 'iw': 'he-IL',
+            // Hindi
+            'hi': 'hi-IN', 'hi-IN': 'hi-IN',
+            // Croatian
+            'hr': 'hr-HR', 'hr-HR': 'hr-HR',
+            // Hungarian
+            'hu': 'hu-HU', 'hu-HU': 'hu-HU',
+            // Indonesian
+            'id': 'id-ID', 'id-ID': 'id-ID',
+            // Italian
+            'it': 'it-IT', 'it-IT': 'it-IT', 'it-CH': 'it-IT',
+            // Japanese
+            'ja': 'ja-JP', 'ja-JP': 'ja-JP',
+            // Korean
+            'ko': 'ko-KR', 'ko-KR': 'ko-KR',
+            // Malay
+            'ms': 'ms-MY', 'ms-MY': 'ms-MY',
+            // Norwegian
+            'nb': 'nb-NO', 'nb-NO': 'nb-NO', 'no': 'nb-NO', 'nn': 'nb-NO',
+            // Dutch
+            'nl': 'nl-NL', 'nl-NL': 'nl-NL', 'nl-BE': 'nl-NL',
+            // Polish
+            'pl': 'pl-PL', 'pl-PL': 'pl-PL',
+            // Portuguese
+            'pt': 'pt-PT', 'pt-PT': 'pt-PT', 'pt-BR': 'pt-PT',
+            // Romanian
+            'ro': 'ro-RO', 'ro-RO': 'ro-RO',
+            // Russian
+            'ru': 'ru-RU', 'ru-RU': 'ru-RU',
+            // Slovak
+            'sk': 'sk-SK', 'sk-SK': 'sk-SK',
+            // Slovenian
+            'sl': 'sl-SI', 'sl-SI': 'sl-SI',
+            // Serbian
+            'sr': 'sr-RS', 'sr-RS': 'sr-RS',
+            // Swedish
+            'sv': 'sv-SE', 'sv-SE': 'sv-SE',
+            // Thai
+            'th': 'th-TH', 'th-TH': 'th-TH',
+            // Turkish
+            'tr': 'tr-TR', 'tr-TR': 'tr-TR',
+            // Ukrainian
+            'uk': 'uk-UA', 'uk-UA': 'uk-UA',
+            // Vietnamese
+            'vi': 'vi-VN', 'vi-VN': 'vi-VN',
+            // Chinese
+            'zh': 'zh-CN', 'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', 'zh-HK': 'zh-TW'
+        };
+
+        function translate(key) {
+            const lang = document.getElementById('language').value;
+            return (translations[lang] || {})[key] || translations['en-US'][key];
+        }
+
+        function showLocalizedMessage(id, key) {
+            const element = document.getElementById(id);
+            element.setAttribute('data-lang-message', key);
+            element.textContent = translate(key);
+        }
+
+        function clearLocalizedMessage(id) {
+            const element = document.getElementById(id);
+            element.removeAttribute('data-lang-message');
+            element.textContent = '';
+        }
+
+        function responseError(message, fallbackKey) {
+            const keys = { 'Invalid SSID': 'invalid_ssid' };
+            const error = new Error(message || fallbackKey);
+            error.translationKey = Object.prototype.hasOwnProperty.call(keys, message) ? keys[message] : fallbackKey;
+            return error;
+        }
+
+        function getSupportedLanguage(lang) {
+            if (languageMap[lang]) return languageMap[lang];
+            const mainLang = (lang || '').split('-')[0];
+            if (languageMap[mainLang]) return languageMap[mainLang];
+            return 'id-ID';
+        }
+
+        function changeLanguage() {
+            const lang = document.getElementById('language').value;
+            if (!translations[lang]) {
+                document.getElementById('language').value = 'id-ID';
+                return changeLanguage();
+            }
+
+            document.title = translations[lang].title + ' - Mr Great Robot';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = ['ar-SA', 'fa-IR', 'he-IL'].includes(lang) ? 'rtl' : 'ltr';
+
+            const sub = document.getElementById('brand_subtitle');
+            if (sub) {
+                sub.textContent = lang === 'id-ID' ? 'Konfigurasi Wi-Fi Perangkat UCIC' : 'UCIC Device Wi-Fi Setup';
+            }
+
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                element.textContent = translations[lang][key] || translations['en-US'][key] || element.textContent;
+            });
+            document.querySelectorAll('[data-lang-value]').forEach(element => {
+                const key = element.getAttribute('data-lang-value');
+                element.value = translations[lang][key] || translations['en-US'][key] || element.value;
+            });
+            document.querySelectorAll('[data-lang-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-lang-placeholder');
+                element.placeholder = translations[lang][key] || translations['en-US'][key];
+            });
+            document.querySelectorAll('[data-lang-aria-label]').forEach(element => {
+                const key = element.getAttribute('data-lang-aria-label');
+                element.setAttribute('aria-label', translations[lang][key] || translations['en-US'][key]);
+            });
+            document.querySelectorAll('[data-lang-message]').forEach(element => {
+                element.textContent = translate(element.getAttribute('data-lang-message'));
+            });
+
+            const apList = document.getElementById('ap_list');
+            if (apList.firstChild && !apList.firstChild.classList.contains('scanning')) {
+                const selectText = support5G ? translations[lang].select_wifi_5g : translations[lang].select_wifi;
+                apList.firstChild.textContent = selectText;
+            }
+
+            localStorage.setItem('preferred_language', lang);
+            if (typeof portalAdvanced !== 'undefined') {
+                portalAdvanced.refreshLanguage();
+            }
+        }
+
+        function renderSavedList(data) {
+            const savedListContainer = document.getElementById('saved_list_container');
+            const savedList = document.getElementById('saved_list');
+            savedList.innerHTML = '';
+
+            data.forEach((ssidName, index) => {
+                const li = document.createElement('li');
+                const label = document.createElement('span');
+                label.textContent = ssidName;
+                li.appendChild(label);
+
+                const actions = document.createElement('span');
+                actions.className = 'saved-actions';
+
+                if (index > 0) {
+                    const upBtn = document.createElement('button');
+                    upBtn.type = 'button';
+                    upBtn.className = 'row-icon-btn';
+                    upBtn.setAttribute('aria-label', 'Jadikan prioritas utama');
+                    upBtn.innerHTML = ICON_UP;
+                    upBtn.addEventListener('click', () => setDefaultItem(upBtn, index));
+                    actions.appendChild(upBtn);
+                }
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'row-icon-btn danger';
+                delBtn.setAttribute('aria-label', 'Hapus jaringan tersimpan');
+                delBtn.innerHTML = ICON_REMOVE;
+                delBtn.addEventListener('click', () => deleteItem(delBtn, index));
+                actions.appendChild(delBtn);
+
+                li.appendChild(actions);
+                savedList.appendChild(li);
+            });
+
+            savedListContainer.style.display = data.length > 0 ? 'block' : 'none';
+        }
+
+        function deleteItem(item, index) {
+            item.disabled = true;
+            fetch('/saved/delete?index=' + index)
+                .then(response => response.json())
+                .then(() => loadSavedList());
+        }
+
+        function setDefaultItem(item, index) {
+            item.disabled = true;
+            fetch('/saved/set_default?index=' + index)
+                .then(response => response.json())
+                .then(() => loadSavedList());
+        }
+
+        function loadSavedList() {
+            fetch('/saved/list')
+                .then(response => response.json())
+                .then(data => renderSavedList(data))
+                .catch(err => console.error('Saved list error:', err));
+        }
+
+        function loadAPList() {
+            if (button.disabled) return;
+
+            const lang = document.getElementById('language').value;
+            const apList = document.getElementById('ap_list');
+            const hasExistingAPs = apList.querySelector('a') !== null;
+
+            if (!hasExistingAPs) {
+                apList.innerHTML = '<p class="scanning">' + translations[lang].scanning + '</p>';
+            }
+
+            fetch('/scan')
+                .then(response => response.json())
+                .then(data => {
+                    support5G = data.support_5g;
+                    const activeLang = document.getElementById('language').value;
+                    const selectText = support5G ? translations[activeLang].select_wifi_5g : translations[activeLang].select_wifi;
+                    apList.innerHTML = '<p>' + selectText + '</p>';
+
+                    (data.aps || []).forEach(ap => {
+                        const link = document.createElement('a');
+                        link.href = '#';
+
+                        const name = document.createElement('span');
+                        name.className = 'ap-name';
+                        name.setAttribute('dir', 'auto');
+                        name.textContent = ap.ssid;
+                        link.appendChild(name);
+
+                        const details = document.createElement('span');
+                        details.className = 'ap-details';
+
+                        const signal = document.createElement('span');
+                        signal.className = 'signal-bars';
+                        const strength = Number.isFinite(ap.rssi) ? (ap.rssi >= -55 ? 3 : ap.rssi >= -70 ? 2 : 1) : 0;
+                        const signalKey = ['signal_unknown', 'signal_weak', 'signal_fair', 'signal_strong'][strength];
+                        signal.setAttribute('role', 'img');
+                        signal.setAttribute('data-lang-aria-label', signalKey);
+                        signal.setAttribute('aria-label', translations[activeLang][signalKey] || translations['en-US'][signalKey]);
+                        for (let i = 0; i < 3; i++) {
+                            const bar = document.createElement('span');
+                            if (i < strength) bar.className = 'active';
+                            signal.appendChild(bar);
+                        }
+                        details.appendChild(signal);
+
+                        const security = document.createElement('span');
+                        security.className = 'ap-lock';
+                        security.setAttribute('aria-label', ap.authmode === 0 ? 'Jaringan terbuka' : 'Jaringan terenkripsi');
+                        security.innerHTML = ap.authmode === 0 ? ICON_OPEN : ICON_LOCK;
+                        details.appendChild(security);
+
+                        link.appendChild(details);
+                        link.addEventListener('click', event => {
+                            event.preventDefault();
+                            ssid.value = ap.ssid;
+                            ssid.setAttribute('readonly', '');
+                            ssid.blur();
+                            document.getElementById('password').focus();
+                        });
+                        apList.appendChild(link);
+                    });
+
+                    setTimeout(loadAPList, 5000);
+                })
+                .catch(err => {
+                    console.error('Scan error:', err);
+                    setTimeout(loadAPList, 5000);
+                });
+        }
+
+        async function submitForm(event) {
+            event.preventDefault();
+            button.disabled = true;
+            clearLocalizedMessage('error');
+
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.add('show');
+
+            const payload = {
+                ssid: ssid.value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                if (!data.success) {
+                    throw responseError(data.error, 'connection_failed');
+                }
+
+                button.disabled = false;
+                const lang = document.getElementById('language').value;
+                const successMessage = (translations[lang] && translations[lang].config_success) ||
+                    translations['en-US'].config_success;
+                const doneUrl = new URL('/done.html', window.location.href);
+                doneUrl.searchParams.set('lang', lang);
+                doneUrl.searchParams.set('message', successMessage);
+                doneUrl.searchParams.set('theme', currentTheme());
+                window.location.href = doneUrl.pathname + doneUrl.search;
+            } catch (err) {
+                loadingOverlay.classList.remove('show');
+                showLocalizedMessage('error', (err && err.translationKey) || 'connection_failed');
+                button.disabled = false;
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+
+            document.getElementById(tabName + '-tab').classList.add('active');
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.setAttribute('aria-selected', 'true');
+            }
+            if (tabName === 'advanced' && typeof portalAdvanced !== 'undefined') {
+                portalAdvanced.load();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTheme(currentTheme());
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const langParam = urlParams.get('lang');
+            const themeParam = urlParams.get('theme');
+            if (themeParam === 'light' || themeParam === 'dark') {
+                applyTheme(themeParam);
+            }
+
+            const browserLang = navigator.language || navigator.userLanguage || 'id-ID';
+            const savedLang = langParam || localStorage.getItem('preferred_language') || getSupportedLanguage(browserLang);
+            document.getElementById('language').value = translations[savedLang] ? savedLang : 'id-ID';
+            changeLanguage();
+            loadSavedList();
+            loadAPList();
+        });
+
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) loadSavedList();
+        });
+
+        let allowSsidFocus = false;
+        function isSsidInteraction(event) {
+            const target = event.target;
+            return target === ssid || (target.closest && target.closest('label[for="ssid"]'));
+        }
+        ['touchstart', 'mousedown', 'pointerdown'].forEach(eventName => {
+            document.addEventListener(eventName, event => {
+                allowSsidFocus = isSsidInteraction(event);
+                if (allowSsidFocus) ssid.removeAttribute('readonly');
+            }, { capture: true });
+        });
+        ssid.addEventListener('focus', () => {
+            if (!allowSsidFocus) {
+                ssid.blur();
+                return;
+            }
+            ssid.removeAttribute('readonly');
+        });
+        ssid.addEventListener('blur', () => {
+            allowSsidFocus = false;
+            ssid.setAttribute('readonly', '');
+        });
+    </script>
+</body>
+</html>

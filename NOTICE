@@ -1,0 +1,73 @@
+MR GREAT ROBOT — PEMBERITAHUAN KOMPONEN PIHAK KETIGA
+====================================================
+
+Mr Great Robot adalah perangkat lunak kepemilikan (proprietary) karya
+Muhammad Arif Triyana (Universitas Catur Insan Cendekia / UCIC, Cirebon).
+Lihat berkas LICENSE untuk ketentuan penggunaan.
+
+Perangkat Lunak ini dibangun di atas dan/atau memuat komponen pihak ketiga
+berikut. Setiap komponen tetap tunduk pada lisensi aslinya masing-masing,
+dan lisensi tersebut tidak dibatalkan oleh lisensi Mr Great Robot.
+
+
+A. FIRMWARE DASAR DAN FRAMEWORK
+-------------------------------
+
+1. xiaozhi-esp32
+   Sumber  : https://github.com/78/xiaozhi-esp32
+   Lisensi : MIT License
+   Peran   : Basis firmware asisten suara ESP32, protokol MQTT+UDP/WebSocket,
+             MCP Server, dan manajemen OTA/aset.
+
+2. ESP-IDF (Espressif IoT Development Framework)
+   Sumber  : https://github.com/espressif/esp-idf
+   Lisensi : Apache License 2.0
+   Peran   : Sistem operasi FreeRTOS, driver Wi-Fi, I2S, I2C, LEDC, dan LwIP.
+
+3. ESP-SR (Espressif Speech Recognition)
+   Sumber  : https://github.com/espressif/esp-sr
+   Lisensi : Apache License 2.0 / Espressif MIT License
+   Peran   : Deteksi kata pemicu lokal (MultiNet / AFE).
+
+
+B. ANTARMUKA, GRAFIS, DAN JARINGAN
+----------------------------------
+
+4. LVGL dan esp_lvgl_port
+   Sumber  : https://github.com/lvgl/lvgl
+   Lisensi : MIT License / Apache License 2.0
+   Peran   : Render tampilan layar OLED SSD1306.
+
+5. 78/esp-wifi-connect
+   Sumber  : https://components.espressif.com/components/78/esp-wifi-connect
+   Lisensi : MIT License
+   Peran   : Basis mekanisme SoftAP, DNS Captive Portal, dan pengelolaan Wi-Fi
+             (tampilan antarmuka HTML disesuaikan secara proprietary).
+
+6. 78/xiaozhi-fonts
+   Lisensi : MIT License / OFL (sesuai font penyusunnya)
+
+
+C. AUDIO DAN PROTOKOL
+---------------------
+
+7. Opus / esp_audio_codec / esp_audio_effects
+   Lisensi : BSD 3-Clause License / Apache License 2.0
+   Peran   : Kompresi dan dekompresi audio percakapan.
+
+8. cJSON
+   Lisensi : MIT License
+   Peran   : Serialisasi dan parsing JSON untuk protokol MCP dan konfigurasi.
+
+
+D. ASET DAN MODIFIKASI KEPEMILIKAN
+----------------------------------
+
+9. Kode kustom Mr Great Robot (`servo_controller.*`, `servo_mcp_tools.h`,
+   `campus_data.*`, `campus_mcp_tools.h`, `campus_rag_client.*`,
+   `music_player.*`, `web_search.*`), komponen emoji kustom
+   (`components/mrgreat_emoji/`), tampilan Captive Portal Wi-Fi kustom,
+   rekaman suara lokal `main/assets/locales/id-ID/*.ogg`, serta dokumentasi
+   dan foto perangkat:
+   Pemilik : Muhammad Arif Triyana (UCIC Cirebon)
+   Lisensi : Proprietary (lihat LICENSE).

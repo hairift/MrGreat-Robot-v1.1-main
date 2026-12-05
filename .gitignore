@@ -1,10 +1,10 @@
 tmp/
-# Emoji wajah kustom Mr Great adalah sumber proyek, bukan dependensi, jadi
-# harus ikut tersimpan. Pola tidak boleh berupa "components/" utuh, karena Git
-# tidak dapat membuka pengecualian di dalam direktori yang sudah diabaikan
-# seluruhnya.
+# Emoji wajah kustom dan portal Wi-Fi kustom Mr Great adalah sumber proyek,
+# bukan dependensi, jadi harus ikut tersimpan. Pola tidak boleh berupa
+# "components/" utuh agar Git dapat membuka pengecualian di dalamnya.
 components/*
 !components/mrgreat_emoji/
+!components/esp-wifi-connect/
 managed_components/
 build/
 build-*/

@@ -784,12 +784,20 @@ const char* WebSearchDuckDuckGo(const char* query, char* buf, int buf_size) {
         return buf;
     }
 
-    char clean[256];
-    clean_query(query, clean, sizeof(clean));
+    // Penyangga dialokasikan di heap agar frame tumpukan tetap di bawah batas
+    // -Werror=frame-larger-than=1536 pada basis firmware v2.6.0.
+    std::vector<char> penyangga_kueri(256, '\0');
+    char* clean = penyangga_kueri.data();
+    clean_query(query, clean, penyangga_kueri.size());
     ESP_LOGI(TAG, "Cleaned: '%s'", clean);
 
     bool office_query = is_public_office_query(clean);
-    char url[700];
+    std::vector<char> penyangga_url(700, '\0');
+    std::vector<char> penyangga_judul(256, '\0');
+    char* url = penyangga_url.data();
+    size_t ukuran_url = penyangga_url.size();
+    char* encoded_title = penyangga_judul.data();
+    size_t ukuran_judul = penyangga_judul.size();
     int pos = 0;
 
     std::vector<WikiCandidate> candidates;
@@ -856,9 +864,8 @@ const char* WebSearchDuckDuckGo(const char* query, char* buf, int buf_size) {
         if (office_query && candidate.score < -5) continue;
         if (wikitext_checked >= 4 || SearchBudgetExpired()) break;
         ++wikitext_checked;
-        char encoded_title[256];
-        title_encode(candidate.title.c_str(), encoded_title, sizeof(encoded_title));
-        snprintf(url, sizeof(url),
+        title_encode(candidate.title.c_str(), encoded_title, ukuran_judul);
+        snprintf(url, ukuran_url,
             "https://%s/w/api.php?"
             "action=parse&page=%s&prop=wikitext&section=0&format=json&utf8=1",
             candidate.host.c_str(), encoded_title);
@@ -886,9 +893,8 @@ const char* WebSearchDuckDuckGo(const char* query, char* buf, int buf_size) {
             continue;
         }
 
-        char encoded_title[256];
-        title_encode(candidate.title.c_str(), encoded_title, sizeof(encoded_title));
-        snprintf(url, sizeof(url),
+        title_encode(candidate.title.c_str(), encoded_title, ukuran_judul);
+        snprintf(url, ukuran_url,
             "https://%s/api/rest_v1/page/summary/%s",
             candidate.host.c_str(), encoded_title);
 

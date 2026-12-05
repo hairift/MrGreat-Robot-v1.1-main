@@ -64,7 +64,7 @@ std::string ClampCampusToolResult(const char* raw_result) {
     result.resize(cut);
     result += "\n\nCatatan sistem: hasil data kampus dipersingkat agar koneksi MCP tetap stabil. "
               "Jawab hanya dari data yang tersedia di atas. Jika pengguna meminta rincian lebih lengkap, "
-              "minta kata kunci yang lebih spesifik seperti nama prodi, opsi biaya, semester, atau nama dosen.";
+              "minta kata kunci yang lebih spesifik seperti nama prodi, semester, atau nama dosen.";
     return result;
 }
 
@@ -76,7 +76,7 @@ public:
         auto& mcp = McpServer::GetInstance();
 
         auto campus_query = std::make_unique<McpTool>("self.campus.query",
-            "WAJIB gunakan tool ini lebih dulu untuk semua pertanyaan tentang Universitas Catur Insan Cendekia, UCIC, CIC, kampus, rektor, dosen, semester, kurikulum, mata kuliah, prodi, jurusan, fakultas, akreditasi, biaya kuliah, DPP, gedung, Total, beasiswa, PMB, lokasi, kontak, fasilitas, visi misi, profil, agama kampus, dan data akademik internal. "
+            "WAJIB gunakan tool ini lebih dulu untuk semua pertanyaan tentang Universitas Catur Insan Cendekia, UCIC, CIC, kampus, rektor, dosen, semester, kurikulum, mata kuliah, prodi, jurusan, fakultas, akreditasi, biaya kuliah, UKT, beasiswa, PMB, lokasi, kontak, fasilitas, visi misi, profil, agama kampus, dan data akademik internal. "
             "Jika pengguna bertanya tentang semester, mata kuliah, dosen, prodi, jurusan, fakultas, biaya, PMB, beasiswa, alamat, atau kontak tanpa menyebut nama kampus, tetap asumsikan konteks default-nya adalah UCIC kecuali pengguna menyebut kampus lain secara eksplisit. "
             "Jika pengguna meminta rekomendasi jurusan, perbandingan antar prodi seperti Teknik Informatika vs Sistem Informasi, atau menanyakan jurusan yang cocok tanpa menyebut kampus lain, tetap anggap konteks default-nya UCIC. "
             "Jika pengguna menanyakan dosen pengampu mata kuliah tertentu, utamakan kecocokan nama mata kuliah secara persis, termasuk pembeda seperti angka semester atau angka pada nama mata kuliah, misalnya Algoritma dan Pemrograman berbeda dari Algoritma dan Pemrograman 2. Pertanyaan dosen agama seperti agama Islam, Kristen, Katolik, Budha, Hindu, atau Konghucu juga termasuk konteks kampus dan tetap harus memakai tool ini. "
@@ -129,7 +129,7 @@ public:
                     "3. Untuk pengetahuan umum yang stabil, jawab langsung dengan ringkas, teliti, dan tanpa mengarang.\n"
                     "4. Gaya jawaban harus profesional, netral, tidak bias, faktual, dan menyesuaikan panjang jawaban yang diinginkan user.\n"
                     "5. Jika data kampus ditemukan, gunakan detail yang ada secara presisi. Jika belum ada di basis data lokal, katakan dengan jujur.\n"
-                    "6. Untuk peran customer service, utamakan kejelasan langkah, kontak, syarat, biaya, dan unit kampus terkait.\n"
+                    "6. Untuk peran customer service, utamakan kejelasan langkah, kontak resmi, syarat, dan unit kampus terkait. Untuk nominal biaya kuliah, UKT, SPP, DPP, atau biaya yang dapat berubah sewaktu-waktu, jangan mengarang angka dan arahkan pengguna langsung ke bagian PMB UCIC (https://pmb.cic.ac.id/ atau WhatsApp Admin PMB 0812 1670 0519).\n"
                     "7. Untuk peran dosen, akademisi, dan ilmuwan, utamakan ketelitian istilah, struktur logis, dan anti-halusinasi.\n"
                     "8. Saat menyebut dosen kampus, gunakan nama dosen secara netral tanpa sapaan Bapak/Ibu kecuali user secara eksplisit memintanya.\n"
                     "9. Jika self.campus.query sudah mengembalikan nama dosen, salin nama itu apa adanya dan jangan menambah honorifik apa pun.\n"

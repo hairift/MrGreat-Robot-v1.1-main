@@ -346,45 +346,50 @@ std::string HttpGetText(const std::string& url, int timeout_ms, size_t max_bytes
 // MusicRingBuffer
 // ---------------------------------------------------------------------------
 
+MusicRingBuffer::~MusicRingBuffer() {
+    Release();
+}
+
 bool MusicRingBuffer::Allocate(size_t capacity) {
     std::lock_guard<std::mutex> lock(mutex_);
-    if (data_.size() != capacity) {
-        // Meminta satu ukuran tetap terlalu rapuh.
-        //
-        // PSRAM memang delapan megabyte, tetapi model pengenal suara sudah
-        // memakai sebagian besar dan sisanya belum tentu berupa satu blok utuh.
-        // Permintaan empat megabyte pernah gagal seluruhnya, sehingga musik
-        // tidak dapat diputar sama sekali dan yang terdengar hanya "memori
-        // perangkat tidak cukup".
-        //
-        // Karena itu ukurannya diturunkan bertahap sampai ada yang berhasil.
-        // Penyangga yang lebih kecil hanya berarti sebagian lagu masih perlu
-        // mengalir selama pemutaran, dan itu jauh lebih baik daripada tidak
-        // memutar apa pun.
-        bool berhasil = false;
+    if (data_ == nullptr || capacity_ != capacity) {
+        if (data_ != nullptr) {
+            heap_caps_free(data_);
+            data_ = nullptr;
+            capacity_ = 0;
+        }
+        // Meminta satu ukuran tetap terlalu rapuh karena PSRAM terfragmentasi
+        // oleh model pengenal suara; alokasi diturunkan bertahap tanpa exception
+        // agar selaras dengan kompilasi -fno-exceptions pada basis v2.6.0.
+        uint8_t* penyangga = nullptr;
+        size_t ukuran_terpakai = 0;
         for (size_t coba = capacity; coba >= kKapasitasMinimum; coba /= 2) {
-            try {
-                data_.assign(coba, 0);
-                berhasil = true;
+            penyangga = static_cast<uint8_t*>(
+                heap_caps_malloc(coba, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+            if (penyangga == nullptr) {
+                penyangga = static_cast<uint8_t*>(
+                    heap_caps_malloc(coba, MALLOC_CAP_8BIT));
+            }
+            if (penyangga != nullptr) {
+                ukuran_terpakai = coba;
                 if (coba != capacity) {
                     ESP_LOGW(TAG, "Buffer musik %u KB tidak tersedia, memakai %u KB",
                              static_cast<unsigned>(capacity / 1024),
                              static_cast<unsigned>(coba / 1024));
                 }
                 break;
-            } catch (const std::bad_alloc&) {
-                std::vector<uint8_t>().swap(data_);
             }
         }
-        if (!berhasil) {
+        if (penyangga == nullptr) {
             ESP_LOGE(TAG, "PSRAM bebas terbesar tidak cukup, sisa %u KB dari total %u KB",
                      static_cast<unsigned>(
                          heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM) / 1024),
                      static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024));
-            std::vector<uint8_t>().swap(data_);
             closed_ = true;
             return false;
         }
+        data_ = penyangga;
+        capacity_ = ukuran_terpakai;
     }
     head_ = 0;
     tail_ = 0;
@@ -399,7 +404,11 @@ void MusicRingBuffer::Release() {
     head_ = 0;
     tail_ = 0;
     size_ = 0;
-    std::vector<uint8_t>().swap(data_);
+    if (data_ != nullptr) {
+        heap_caps_free(data_);
+        data_ = nullptr;
+    }
+    capacity_ = 0;
     cv_.notify_all();
 }
 
@@ -407,15 +416,15 @@ bool MusicRingBuffer::Write(const uint8_t* data, size_t size) {
     std::unique_lock<std::mutex> lock(mutex_);
     size_t written = 0;
     while (written < size) {
-        cv_.wait(lock, [this]() { return closed_ || size_ < data_.size(); });
-        if (closed_) {
+        cv_.wait(lock, [this]() { return closed_ || size_ < capacity_; });
+        if (closed_ || data_ == nullptr || capacity_ == 0) {
             return false;
         }
-        size_t free_space = data_.size() - size_;
+        size_t free_space = capacity_ - size_;
         size_t take = std::min(free_space, size - written);
         for (size_t i = 0; i < take; ++i) {
             data_[head_] = data[written + i];
-            head_ = (head_ + 1) % data_.size();
+            head_ = (head_ + 1) % capacity_;
         }
         size_ += take;
         written += take;
@@ -427,13 +436,13 @@ bool MusicRingBuffer::Write(const uint8_t* data, size_t size) {
 size_t MusicRingBuffer::Read(uint8_t* dest, size_t max_size) {
     std::unique_lock<std::mutex> lock(mutex_);
     cv_.wait(lock, [this]() { return closed_ || size_ > 0; });
-    if (size_ == 0) {
+    if (size_ == 0 || data_ == nullptr || capacity_ == 0) {
         return 0;  // buffer kosong dan sudah ditutup
     }
     size_t take = std::min(size_, max_size);
     for (size_t i = 0; i < take; ++i) {
         dest[i] = data_[tail_];
-        tail_ = (tail_ + 1) % data_.size();
+        tail_ = (tail_ + 1) % capacity_;
     }
     size_ -= take;
     cv_.notify_all();
@@ -447,7 +456,7 @@ size_t MusicRingBuffer::Size() {
 
 size_t MusicRingBuffer::Capacity() {
     std::lock_guard<std::mutex> lock(mutex_);
-    return data_.size();
+    return capacity_;
 }
 
 void MusicRingBuffer::Close() {

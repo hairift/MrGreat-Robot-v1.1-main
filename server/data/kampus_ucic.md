@@ -1241,90 +1241,11 @@ Kapita Selekta, Tugas Akhir, Komunikasi Bisnis
 # Biaya Kuliah UCIC
 
 Kategori: biaya
-Kata kunci: biaya,ukt,spp,kuliah,bayar,cicilan,harga,tarif,uang,dpp,gedung,diskon,gratis,total,tuition,fee,cost,price,berapa,pmb 2026
+Kata kunci: biaya,ukt,spp,kuliah,bayar,cicilan,harga,tarif,uang,dpp,gedung,diskon,gratis,total,tuition,fee,cost,price,berapa,biaya pendaftaran,biaya ti,ukt teknik informatika
 
-Ringkasan biaya PMB 2026 UCIC: biaya pendaftaran Rp250.000, perlengkapan Rp500.000, DPP tercantum Rp3.000.000 tetapi diskon 100% jadi gratis, biaya gedung tercantum Rp4.000.000 tetapi diskon 100% jadi gratis. Tersedia skema pembayaran 3 bulan, 1 semester, dan 1 tahun. Pada rincian opsi, komponen Total adalah total pembayaran per prodi sesuai opsi yang dipilih. Gunakan kata kunci opsi 1, opsi 2, opsi 3, nama prodi, kelas sore, atau RPI untuk rincian lengkap.
+Biaya kuliah dan UKT di UCIC berbeda-beda tergantung program studi, jenis kelas (reguler, kelas sore/karyawan, atau RPL), gelombang pendaftaran, serta skema pembayaran yang dipilih (bertahap 3 bulan, 1 semester, atau 1 tahun).
 
-
----
-
-# Informasi DPP dan Gedung UCIC
-
-Kategori: biaya
-Kata kunci: dpp,biaya dpp,dpp gratis,gedung,biaya gedung,gedung gratis,diskon 100,diskon seratus persen,gratis,total,total pembayaran
-
-Pada rincian PMB 2026 UCIC, DPP tercantum Rp3.000.000 dan biaya gedung tercantum Rp4.000.000. Namun DPP dan gedung mendapat diskon 100% sehingga gratis. Pada rincian biaya, komponen Total adalah total pembayaran sesuai opsi dan prodi yang dipilih.
-
-
----
-
-# Biaya PMB 2026 - Opsi 1 (3 Bulan)
-
-Kategori: biaya
-Kata kunci: biaya,ukt,spp,kuliah,bayar,cicilan,pmb,2026,opsi 1,3 bulan,tahap 1
-
-Rincian biaya pembayaran Tahap 1 (1/2 Semester: 3 Bulan) PMB Gelombang 1 Februari UCIC 2026. Catatan: DPP Rp3.000.000 dan Gedung Rp4.000.000 mendapat diskon 100% jadi gratis. Komponen Total adalah total pembayaran.
-- S1 Teknik Informatika: Tahap-1 Rp2.150.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.900.000.
-- S1 Teknik Informatika (Sore): Tahap-1 Rp2.220.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.970.000.
-- S1 Sistem Informasi: Tahap-1 Rp2.150.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.900.000.
-- S1 Sistem Informasi (Sore): Tahap-1 Rp2.220.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.970.000.
-- S1 Desain Komunikasi Visual: Tahap-1 Rp2.150.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.900.000.
-- S1 DKV (Sore): Tahap-1 Rp2.220.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.970.000.
-- S1 Manajemen: Tahap-1 Rp1.850.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.600.000.
-- S1 Manajemen (Sore): Tahap-1 Rp1.935.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.685.000.
-- S1 Manajemen (Kelas RPI): Tahap-1 Rp2.100.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.850.000.
-- S1 Akuntansi: Tahap-1 Rp1.850.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.600.000.
-- S1 Akuntansi (Sore): Tahap-1 Rp1.935.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.685.000.
-- S1 Pendidikan Kepelatihan Keolahragaan: Tahap-1 Rp1.290.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.040.000.
-- S1 Bisnis Digital: Tahap-1 Rp1.340.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.090.000.
-- S1 Bisnis Digital (Sore): Tahap-1 Rp1.440.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.190.000.
-- D3 Manajemen Bisnis: Tahap-1 Rp1.095.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp1.845.000.
-- D3 Manajemen Informatika: Tahap-1 Rp1.095.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp1.845.000.
-- D3 Manajemen Informatika (Sore): Tahap-1 Rp1.245.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp1.955.000.
-
-
----
-
-# Biaya PMB 2026 - Opsi 2 (1 Semester)
-
-Kategori: biaya
-Kata kunci: biaya,ukt,spp,kuliah,bayar,cicilan,pmb,2026,opsi 2,6 bulan,1 semester
-
-Rincian biaya pembayaran Tahap 1 & 2 (1 Semester: 6 Bulan) PMB Gelombang 1 Februari UCIC 2026. Catatan: DPP Rp3.000.000 dan Gedung Rp4.000.000 mendapat diskon 100% jadi gratis. Komponen Total adalah total pembayaran.
-- S1 Teknik Informatika: Tahap-1 Rp4.130.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.880.000.
-- S1 Teknik Informatika (Sore): Tahap-1 Rp4.270.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp5.020.000.
-- S1 Sistem Informasi: Tahap-1 Rp4.130.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.880.000.
-- S1 Sistem Informasi (Sore): Tahap-1 Rp4.270.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp5.020.000.
-- S1 Desain Komunikasi Visual: Tahap-1 Rp4.130.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.880.000.
-- S1 DKV (Sore): Tahap-1 Rp4.270.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp5.020.000.
-- S1 Manajemen: Tahap-1 Rp3.530.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.280.000.
-- S1 Manajemen (Sore): Tahap-1 Rp3.700.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.450.000.
-- S1 Manajemen (Kelas RPI): Tahap-1 Rp4.030.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.780.000.
-- S1 Akuntansi: Tahap-1 Rp3.530.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.280.000.
-- S1 Akuntansi (Sore): Tahap-1 Rp3.700.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp4.450.000.
-- S1 Pendidikan Kepelatihan Keolahragaan: Tahap-1 Rp2.410.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp3.160.000.
-- S1 Bisnis Digital: Tahap-1 Rp2.510.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp3.260.000.
-- S1 Bisnis Digital (Sore): Tahap-1 Rp2.710.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp3.460.000.
-- D3 Manajemen Bisnis: Tahap-1 Rp2.020.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.770.000.
-- D3 Manajemen Informatika: Tahap-1 Rp2.020.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp2.770.000.
-- D3 Manajemen Informatika (Sore): Tahap-1 Rp2.320.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp3.070.000.
-
-
----
-
-# Biaya PMB 2026 - Opsi 3 (1 Tahun)
-
-Kategori: biaya
-Kata kunci: biaya,ukt,spp,kuliah,bayar,cicilan,pmb,2026,opsi 3,1 tahun,2 semester
-
-Rincian biaya pembayaran Tahap 1, 2, 3, 4 (2 Semester: 1 Tahun) PMB Gelombang 1 Februari UCIC 2026. Catatan: DPP Rp3.000.000 dan Gedung Rp4.000.000 mendapat diskon 100% jadi gratis. Komponen Total adalah total pembayaran.
-- S1 Teknik Informatika: Tahap-1 Rp8.260.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp9.010.000.
-- S1 Teknik Informatika (Sore): Tahap-1 Rp8.540.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp9.290.000.
-- S1 Sistem Informasi: Tahap-1 Rp8.260.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp9.010.000.
-- S1 Sistem Informasi (Sore): Tahap-1 Rp8.540.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp9.290.000.
-- S1 Manajemen: Tahap-1 Rp7.060.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp7.810.000.
-- S1 Manajemen (Sore): Tahap-1 Rp7.400.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp8.150.000.
-- S1 Manajemen (Kelas RPI): Tahap-1 Rp8.060.000, Pendaftaran Rp250.000, Perlengkapan Rp500.000, DPP Rp3.000.000, Gedung Rp4.000.000, Total Rp8.810.000.
+Karena nominal biaya, UKT, DPP, uang gedung, biaya pendaftaran, dan promo dapat berubah sewaktu-waktu mengikuti kebijakan PMB tahun ajaran berjalan, informasi nominal harga tidak disimpan secara tetap di sistem ini. Untuk rincian biaya kuliah yang paling akurat dan terbaru, silakan tanyakan langsung ke pihak kampus UCIC Cirebon melalui website resmi PMB https://pmb.cic.ac.id/ atau WhatsApp Admin PMB 0812 1670 0519.
 
 
 ---
@@ -1334,7 +1255,7 @@ Rincian biaya pembayaran Tahap 1, 2, 3, 4 (2 Semester: 1 Tahun) PMB Gelombang 1 
 Kategori: pendaftaran
 Kata kunci: daftar,pendaftaran,pmb,mahasiswa baru,registrasi,cara daftar,masuk,persyaratan,register,admission,enrollment,how to apply
 
-Cara daftar: isi formulir online atau offline, lengkapi dokumen, lalu bayar biaya pendaftaran sesuai skema PMB yang berlaku. Pada rincian PMB 2026 yang tersimpan, biaya pendaftaran tercantum Rp250.000.
+Cara daftar: isi formulir online atau offline, lengkapi dokumen, lalu bayar biaya pendaftaran sesuai skema PMB yang berlaku.
 Syarat: lulusan SMA/SMK/MA, fotokopi ijazah, KTP, KK, dan pas foto terbaru.
 Info PMB: +62 895-1231-4188.
 
@@ -1366,7 +1287,7 @@ Mahasiswa dapat magang di semester akhir untuk mendapat pengalaman kerja nyata, 
 Kategori: dosen
 Kata kunci: dosen fti,dosen teknik informatika,dosen sistem informasi,dosen dkv,dosen mi,dosen teknologi informasi,lecturer fti,teacher fti,pengajar fti
 
-Agus Sevtiana, Arif Nursetyo, Bambang Sugiarto, Kusnadi, Lena Magdalena, Linda Norhan, Marsani Asfi, Mesi Febima, Muhammad Hatta, Muhammad Afif Sulhan, Petrus Sokibi, Prema A.D.K., Ridho Taufiq Subagio, Rifqi Fahrudin, Rinaldi Adam, Unang Solihin, Verina Tita Nabila, Victor Asih, Willy Eka Septian, Wiwiek Nurkomala Dewi, Dzulfiqar Fickri Rosyid, Galih M.P., Ine Rachmawati, Tiara Khodijah.
+Agus Sevtiana, Arif Nursetyo, Bambang Sugiarto, Lena Magdalena, Linda Norhan, Marsani Asfi, Mesi Febima, Muhammad Hatta, Muhammad Afif Sulhan, Petrus Sokibi, Prema A.D.K., Ridho Taufiq Subagio, Rifqi Fahrudin, Rinaldi Adam, Unang Solihin, Verina Tita Nabila, Victor Asih, Willy Eka Septian, Wiwiek Nurkomala Dewi, Dzulfiqar Fickri Rosyid, Galih M.P., Ine Rachmawati, Tiara Khodijah.
 
 
 ---
@@ -1637,16 +1558,6 @@ Kategori: dosen
 Kata kunci: bambang sugiarto,rekayasa aplikasi internet,basic mobile programming,mobile programming,pemrograman internet,pemrograman berorientasi objek,realitas virtual,vr ar,augmented reality,sistem pakar,pbo,dosen fti
 
 Mata kuliah: Rekayasa Aplikasi Internet, Basic Mobile Programming, Mobile Programming, Pemrograman Internet, Pemrograman OOP, Pemrograman Berorientasi Objek, Realitas Virtual dan Augmentasi, VR & AR, Sistem Pakar, Pengembangan Aplikasi Mobile, Student Exchange (AR), Student Exchange (Augmented Reality).
-
-
----
-
-# Kusnadi, S.Kom., M.Kom.
-
-Kategori: dosen
-Kata kunci: kusnadi,struktur data,algoritma,algoritma dan pemrograman,ui ux,iot,technopreneurship,kerja tim,kolaborasi,penguasaan teknologi,dosen fti
-
-Mata kuliah: Algoritma & Pemrograman, Struktur Data, UI & UX Designer, IoT, Proyek Technopreneurship, Komunikasi & Teamwork, Kerja Tim dan Kolaborasi, Keterampilan Presentasi, Keterampilan Interpersonal, Penguasaan Teknologi.
 
 
 ---

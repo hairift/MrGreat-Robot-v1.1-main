@@ -30,7 +30,9 @@
 #define MANUAL_POSE_HOLD_MS MANUAL_OVERRIDE_MS
 #define SERVO_FRAME_MS  20
 #define SERVO_REST_RELEASE_MS 350
-#define SPEAKING_MOTION_INTERVAL_MS 850
+// Jeda gerak saat berbicara dibuat tenang (1200 ms) agar lonjakan arus servo
+// tidak mengganggu kestabilan sinyal Wi-Fi saat aliran audio berlangsung.
+#define SPEAKING_MOTION_INTERVAL_MS 1200
 #define SPEAKING_SENTENCE_FALLBACK_MS 3000
 
 // ---------------------------------------------------------------------------
@@ -47,16 +49,15 @@
 // membuat lonjakan arusnya menumpuk pada satu titik.
 #define SERVO_INIT_STAGGER_MS 150
 
-// Batas laju sudut servo dalam derajat per detik. Bila sebuah langkah meminta
-// gerakan jauh dalam waktu singkat, durasinya diperpanjang otomatis supaya
-// servo tidak berakselerasi tajam. Turunkan angkanya bila perangkat masih
-// memulai ulang; naikkan bila gerakan terasa terlalu lambat.
-#define SERVO_MAKS_DERAJAT_PER_DETIK 420
+// Batas laju sudut servo dalam derajat per detik. Nilai 320 deg/s menjaga
+// gerak tetap ekspresif namun meredam lonjakan arus puncak agar catu daya RF
+// Wi-Fi dan penguat audio tidak terganggu.
+#define SERVO_MAKS_DERAJAT_PER_DETIK 320
 
-// Selisih awal gerak antar saluran, dalam jumlah frame. Kepala mulai lebih
-// dulu, lalu lengan kanan, lalu lengan kiri, supaya ketiganya tidak
-// berakselerasi pada saat yang sama.
-#define SERVO_STAGGER_FRAME 2
+// Selisih awal gerak antar saluran dalam jumlah frame (3 frame = 60 ms).
+// Kepala mulai lebih dulu, lalu lengan kanan, lalu lengan kiri, supaya puncak
+// arus akselerasi tidak pernah menumpuk pada siklus PWM yang sama.
+#define SERVO_STAGGER_FRAME 3
 
 // Ukuran tumpukan tugas servo. Tugas ini memanggil fungsi PWM dan pencatatan
 // log, jadi ruangnya diberi kelegaan supaya tidak meluap dan memicu restart.
@@ -429,17 +430,19 @@ int ServoController::AngleToUs(int angle_deg) {
     return SERVO_MIN_US + (angle_deg * (SERVO_MAX_US - SERVO_MIN_US)) / 180;
 }
 
+// Interpolasi minimum-jerk memakai FPU float bawaan ESP32-S3 (bukan double
+// perangkat lunak) agar loop 50 Hz sangat ringan dan tidak membebani CPU.
 static int32_t EaseMinimumJerkQ16(int32_t start, int32_t target, int frame, int frames) {
     if (frames <= 1) {
         return target;
     }
 
-    double t = static_cast<double>(frame) / static_cast<double>(frames);
-    double t2 = t * t;
-    double t3 = t2 * t;
-    double progress = t3 * (10.0 + t * (-15.0 + 6.0 * t));
+    float t = static_cast<float>(frame) / static_cast<float>(frames);
+    float t2 = t * t;
+    float t3 = t2 * t;
+    float progress = t3 * (10.0f + t * (-15.0f + 6.0f * t));
     return start + static_cast<int32_t>(
-        std::llround(static_cast<double>(target - start) * progress));
+        std::lroundf(static_cast<float>(target - start) * progress));
 }
 
 void ServoController::SetAngle(int channel, int angle_deg, bool invert) {
@@ -544,7 +547,9 @@ void ServoController::Initialize(int head_gpio, int right_arm_gpio, int left_arm
     ReleaseServoOutputs();
 
     cmd_queue_ = xQueueCreate(8, sizeof(CmdPacket));
-    xTaskCreate(ServoTask, "servo_task", SERVO_TASK_STACK, this, 3, &task_handle_);
+    // Tugas servo diikat ke Core 1 dengan prioritas 2 (di bawah Wi-Fi, LwIP,
+    // dan audio pada Core 0) agar gerak servo tidak pernah memotong paket audio.
+    xTaskCreatePinnedToCore(ServoTask, "servo_task", SERVO_TASK_STACK, this, 2, &task_handle_, 1);
     enabled_ = true;
     initialized_ = true;
     ESP_LOGI(TAG, "READY h=%d r=%d(i=%d) l=%d(i=%d) default=ON",
