@@ -126,6 +126,7 @@ int main() {
         source = r'''
 #include "main/protocols/udp_probe.h"
 #include <cassert>
+#include <map>
 #include <memory>
 #include <algorithm>
 #include <mutex>
@@ -282,6 +283,8 @@ struct MqttProtocol {
     std::string aes_nonce_ = std::string(16, 0);
     uint32_t local_sequence_ = 0;
     uint32_t remote_sequence_ = 0;
+    std::map<uint32_t, std::unique_ptr<AudioStreamPacket>> penyangga_urut_;
+    static constexpr size_t kMaksPaketTertunda = 6;
     int server_sample_rate_ = 24000;
     int server_frame_duration_ = 60;
     std::chrono::steady_clock::time_point last_incoming_time_;
