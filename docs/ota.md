@@ -6,11 +6,13 @@ perangkat ESP32-S3 dan layanan OTA.
 
 ## 1. Endpoint dan Alur Awal
 
+`{OTA_URL}` mewakili URL lengkap layanan OTA. Gunakan satu garis miring sebelum `activate`.
+
 | Contoh Endpoint | Fungsi |
 |---|---|
-| `POST /xiaozhi/ota/` | Meminta konfigurasi koneksi dan informasi versi firmware. |
-| `POST /xiaozhi/ota/activate` | Memeriksa dan menyelesaikan aktivasi perangkat. |
-| `GET /xiaozhi/ota/` (opsional) | Pemeriksaan kesehatan layanan. |
+| `POST {OTA_URL}` | Meminta konfigurasi koneksi dan informasi versi firmware. |
+| `POST {OTA_URL}/activate` | Memeriksa dan menyelesaikan aktivasi perangkat. |
+| `GET {OTA_URL}` (opsional) | Pemeriksaan kesehatan layanan. |
 
 Firmware menggunakan nilai `wifi.ota_url` yang tersimpan di NVS (dapat diatur
 lewat Captive Portal Wi-Fi tab Lanjutan) bila valid; jika kosong, firmware

@@ -476,6 +476,8 @@ void McpServer::DoToolCall(McpRequestContext context, std::shared_ptr<McpTool> t
         std::unique_ptr<AsyncToolCallContext> ctx(static_cast<AsyncToolCallContext*>(arg));
         ctx->server->ExecuteToolCall(ctx->context, ctx->tool, ctx->arguments,
                                      ctx->response_sender);
+        // FreeRTOS tidak menjalankan destruktor lokal setelah tugas menghapus diri.
+        ctx.reset();
         vTaskDelete(nullptr);
     }, "mcp_tool", 16384, konteks, 2, nullptr, 1);
 

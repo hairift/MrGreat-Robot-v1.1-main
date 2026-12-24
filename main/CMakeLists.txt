@@ -1043,7 +1043,7 @@ endif ()
 # Mr Great hanya menyediakan berkas suara Indonesia dan Inggris.
 if(CONFIG_LANGUAGE_EN_US)
     set(LANG_DIR "en-US")
-else()
+elseif(CONFIG_LANGUAGE_ID_ID)
     set(LANG_DIR "id-ID")
 endif()
 

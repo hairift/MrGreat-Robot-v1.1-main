@@ -1,6 +1,6 @@
 # Custom Board Guide
 
-This guide describes how to add a new board to the XiaoZhi AI voice assistant project. XiaoZhi AI supports 70+ ESP32-series boards; each one lives in its own directory under `main/boards/`.
+This guide describes how to add a new board to this voice assistant project. It supports 70+ ESP32-series boards; each one lives in its own directory under `main/boards/`.
 
 ## Important
 
@@ -369,7 +369,7 @@ Emoji collections:
    ```bash
    idf.py menuconfig
    ```
-   Navigate to `Xiaozhi Assistant -> Board Type` and choose your board.
+   Navigate to `Board Type` and choose your board.
 
 4. Build and flash:
    ```bash
@@ -402,7 +402,7 @@ selects "你好小智" for `zh-CN` and `zh-TW`, and "Hi ESP" for every other lan
 Unsupported boards and variants with an explicit board opt-out remain disabled.
 
 `--wake-word` overrides the language-based default. It accepts an ESP-SR model
-name, `nihaoxiaozhi`, `hiesp`, or `disabled`. The two aliases select a compatible
+name, the alias `hiesp`, or `disabled`. The alias selects a compatible
 model for the target. ESP32-C3/C5/C6 targets use WakeNet9s (`wn9s_*`) models;
 ESP32-S3/P4/S31 use the AFE engine and require PSRAM. ESP32 also requires PSRAM
 and uses the engine without AFE. Requests to enable wake-word detection on an
@@ -456,7 +456,7 @@ This passes compiler arguments via an `@file` instead of expanding them on the
 command line. Repeat the reconfigure command after `idf.py fullclean` or clearing
 the CMake cache. Moving the project to a shorter path (for example `E:\xz`) may
 also help; enabling Windows long-path support does not raise the command-line
-length limit. See the [workaround in #2340](https://github.com/78/xiaozhi-esp32/issues/2340#issuecomment-6317383781).
+length limit.
 
 ### 6. Write the README
 

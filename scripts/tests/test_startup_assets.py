@@ -164,8 +164,14 @@ class StartupAssetsTests(unittest.TestCase):
                     return download_success;
                 }
             };
+            enum class NetworkIndicator {
+                kUnknown, kScanning, kConnecting, kConnected, kUnstable, kConfiguring, kError
+            };
             class Application {
             public:
+                NetworkIndicator indicator = NetworkIndicator::kUnknown;
+                void SetNetworkIndicator(NetworkIndicator value) { indicator = value; }
+                NetworkIndicator GetNetworkIndicator() const { return indicator; }
                 AudioService audio_service_;
                 NotifyPlayer notify_player_;
                 StateMachine state_machine_;
@@ -188,6 +194,7 @@ class StartupAssetsTests(unittest.TestCase):
                 download_success = mode != "failed-update";
                 Application app;
                 app.Initialize();
+                assert(app.indicator == NetworkIndicator::kConnecting);
                 if (pending_update || !valid_partition) {
                     assert(operations == std::vector<std::string>{"network"});
                 } else {

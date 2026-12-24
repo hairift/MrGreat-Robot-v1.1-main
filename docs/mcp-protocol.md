@@ -1,10 +1,12 @@
 # MCP over WebSocket and MQTT
 
-[简体中文](mcp-protocol_zh.md) | [Tool registration](mcp-usage.md)
+[Tool registration](mcp-usage.md)
 
 The device is the **MCP server**; the backend/gateway calling tools is the **MCP client**.
 Firmware supports legacy `2024-11-05` and modern `2026-07-28` requests on both transports.
 Gateway discovery, prefetch and optional credential hints require server-side integration.
+
+Replace `<vision-extension>` in examples with the exact value of `kVisionExtension` in [mcp_server.cc](../main/mcp_server.cc).
 
 ## 1. Versions and compatibility
 
@@ -26,7 +28,7 @@ one capability source; see [OTA capability reporting](ota.md#23-protocol-capabil
 ## 2. Transport and connection warmup
 
 MCP uses JSON text on WebSocket or the existing MQTT control topics, never the UDP audio channel.
-Each packet below is a complete XiaoZhi message: `type: "mcp"` wraps a JSON-RPC `payload`.
+Each packet below is a complete device message: `type: "mcp"` wraps a JSON-RPC `payload`.
 The outer `session_id` is a conversation/routing field. Connection-time MQTT warmup has no
 conversation ID; later calls keep it as required by the existing route. Transport hello/audio
 formats remain in [WebSocket](websocket.md) and [MQTT/UDP](mqtt-udp.md).
@@ -117,7 +119,7 @@ The gateway sends this packet before MQTT conversation hello:
       "_meta": {
         "io.modelcontextprotocol/protocolVersion": "2026-07-28",
         "io.modelcontextprotocol/clientInfo": {
-          "name": "xiaozhi-backend",
+          "name": "voice-backend",
           "version": "example-backend"
         },
         "io.modelcontextprotocol/clientCapabilities": {}
@@ -144,7 +146,7 @@ A camera-capable device replies:
       "capabilities": {
         "tools": {},
         "extensions": {
-          "me.xiaozhi/vision": {}
+          "<vision-extension>": {}
         }
       },
       "ttlMs": 60000,
@@ -160,7 +162,7 @@ A camera-capable device replies:
 }
 ```
 
-A device without the camera tool omits `me.xiaozhi/vision`.
+A device without the camera tool omits `<vision-extension>`.
 Discovery neither replaces `tools/list` nor installs vision settings.
 
 | Discovery outcome | Gateway action |
@@ -189,7 +191,7 @@ The gateway requests tools immediately after version selection:
       "_meta": {
         "io.modelcontextprotocol/protocolVersion": "2026-07-28",
         "io.modelcontextprotocol/clientInfo": {
-          "name": "xiaozhi-backend",
+          "name": "voice-backend",
           "version": "example-backend"
         },
         "io.modelcontextprotocol/clientCapabilities": {}
@@ -290,7 +292,7 @@ A backend with a known valid tool schema may call directly without initializatio
       "_meta": {
         "io.modelcontextprotocol/protocolVersion": "2026-07-28",
         "io.modelcontextprotocol/clientInfo": {
-          "name": "xiaozhi-backend",
+          "name": "voice-backend",
           "version": "example-backend"
         },
         "io.modelcontextprotocol/clientCapabilities": {}
@@ -335,7 +337,7 @@ string wrapper remains unchanged.
 
 The project extension has one canonical location:
 
-`payload.params._meta["io.modelcontextprotocol/clientCapabilities"].extensions["me.xiaozhi/vision"]`
+`payload.params._meta["io.modelcontextprotocol/clientCapabilities"].extensions["<vision-extension>"]`
 
 | Field | Meaning |
 |---|---|
@@ -362,12 +364,12 @@ discovery, catalog, results or logs.
       "_meta": {
         "io.modelcontextprotocol/protocolVersion": "2026-07-28",
         "io.modelcontextprotocol/clientInfo": {
-          "name": "xiaozhi-backend",
+          "name": "voice-backend",
           "version": "example-backend"
         },
         "io.modelcontextprotocol/clientCapabilities": {
           "extensions": {
-            "me.xiaozhi/vision": {
+            "<vision-extension>": {
               "url": "https://vision.example.com/analyze",
               "token": "example-token-not-a-real-secret"
             }
@@ -462,7 +464,7 @@ Missing vision capability example:
       "data": {
         "requiredCapabilities": {
           "extensions": {
-            "me.xiaozhi/vision": {}
+            "<vision-extension>": {}
           }
         }
       }
@@ -576,8 +578,8 @@ capability builder and advertise `udp_probe: true`; MQTT probing still requires 
 
 ```sh
 git fetch origin main
-git worktree add --detach ../xiaozhi-mcp-udp-test origin/main
-cd ../xiaozhi-mcp-udp-test
+git worktree add --detach ../device-mcp-udp-test origin/main
+cd ../device-mcp-udp-test
 # Source ESP-IDF 6.0.1+ (release/v6.1 preferred), then select the actual board.
 python3 -m unittest discover -s scripts/tests -v
 python3 scripts/build.py kevin/c3 --name kevin-c3

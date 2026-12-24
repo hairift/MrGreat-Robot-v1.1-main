@@ -51,7 +51,7 @@ Gambar diperkecil dengan skala 176 dari 256, yang mengubah 64 piksel menjadi
 ### Letak Berkas
 
 Gambar emoji berada di `components/mrgreat_emoji/src`, bukan menimpa komponen
-font bawaan di `managed_components/78__xiaozhi-fonts`. Alasannya sederhana:
+font bawaan di `managed_components/`. Alasannya sederhana:
 komponen bawaan dikelola oleh pengelola dependensi dan dapat ditulis ulang
 kapan saja saat dependensi diperbarui, sehingga gambar kustom yang ditaruh di
 sana akan hilang tanpa jejak.

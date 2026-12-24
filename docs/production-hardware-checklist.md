@@ -5,7 +5,7 @@ Dokumen ini dipakai sebelum firmware Mr Great dinyatakan siap demo atau produksi
 ## Firmware
 
 - `idf.py build` selesai tanpa error.
-- Ukuran `xiaozhi.bin` masih lebih kecil dari partisi aplikasi.
+- Ukuran biner aplikasi masih lebih kecil dari partisi aplikasi.
 - `generated_assets.bin` berhasil dibuat dan berisi aset bahasa Indonesia serta Inggris.
 - Tidak ada reboot loop setelah flash.
 
@@ -20,7 +20,7 @@ Dokumen ini dipakai sebelum firmware Mr Great dinyatakan siap demo atau produksi
 
 - OLED memakai `GPIO10` untuk SDA dan `GPIO9` untuk SCL.
 - Ikon non-emosi seperti `microchip_ai` tetap memakai Font Awesome.
-- Emosi wajah memakai file 64-bit dari `components/78__xiaozhi-fonts/src/emoji`.
+- Emosi wajah memakai gambar 64 piksel dari `components/mrgreat_emoji/src`.
 - Ikon Wi-Fi dan baterai tetap berasal dari Font Awesome.
 
 ## Servo

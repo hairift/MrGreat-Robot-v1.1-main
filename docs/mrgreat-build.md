@@ -20,7 +20,7 @@ muncul tulisan selesai.
 ## Setiap Membuka Terminal Baru
 
 ```powershell
-cd "D:\Mr Great-Robot-V0.1\Mr Great-Robot-v1.1-main"
+cd "D:\Riri-Boneka-V0.1\MrGreat-Robot-v1.1-main"
 . "C:\Users\riana\esp-idf-v6.0.2\export.ps1"
 ```
 

@@ -7,10 +7,34 @@ pemutar musik, layar OLED dengan emoji kustom 64 piksel, portal konfigurasi Wi-F
 Light/Dark, serta servo kepala dan tangan yang bergerak mengikuti emosi maupun
 perintah suara pengguna.
 
-**Versi V1.1 (Basis Hulu v2.6.0).** Seluruh pembaruan arsitektur hulu terbaru
-(`xiaozhi-esp32` v2.6.0, MCP 2026, `esp-wifi-connect` 4.0.0 dengan portal
-pengaturan lanjutan, MQTT/UDP probe, dan OTA) telah diselaraskan tanpa
-menghilangkan satu pun kustomisasi Mr Great.
+**[Unduh paket flash v1.1.1](https://github.com/hairift/MrGreat-Robot-v1.1-main/releases/download/v1.1.1/mrgreat-v1.1.1-esp32s3.zip)** · [Petunjuk pemasangan](#flash-esp32-s3)
+
+## Dari model 3D ke gerakan robot
+
+Mr Great melanjutkan [proyek IoT Minirobot v1.0](https://github.com/hairift/mrgreat-iot-minirobot-v1.0). Untuk merakit versi ini, mulai dari [MrGreat-3DModel](https://github.com/hairift/MrGreat-3DModel). Kedua gambar memperlihatkan **Draft 6** dari sudut yang sama. Perubahan utama ada di sambungan lengan.
+
+| Sebelum penguatan bahu | Sesudah penguatan bahu |
+|:---:|:---:|
+| ![Draft 6 sebelum revisi](docs/mrgreat/bahu-awal.png) | ![Draft 6 dengan bahu baru](docs/mrgreat/bahu-revisi.png) |
+| [Dudukan lama](https://github.com/hairift/MrGreat-3DModel/tree/6a94fe345165d56d7965fbb7e51e4d6fad635897) | [Dua baut M2 × 20 mm terbenam per bahu dan tutup opsional](https://github.com/hairift/MrGreat-3DModel#bahu-dengan-baut-terbenam) |
+
+![Detail baut pada pelat bahu baru](docs/mrgreat/bahu-baut.png)
+
+Saat mencetak ulang, ganti lengan dan pelat sebagai pasangan **07 + 13 di kanan** dan **08 + 12 di kiri**. Tiang lama tidak cocok dengan dudukan baru. Sekrup poros servo tetap dipakai.
+
+### Menyusun gerakan di [Robot Studio](https://github.com/hairift/Robot-Studio)
+
+Atur kepala dan kedua lengan per bingkai, putar ulang sapaan pada model 3D, lalu coba ekspresi OLED. Ekspor Arduino tersedia untuk percobaan terpisah. Firmware ESP-IDF ini membaca urutan gerak dari [pengendali servo](main/servo_controller.cc).
+
+[![Penyunting gerak dengan delapan bingkai sapaan](docs/mrgreat/studio.png)](https://github.com/hairift/Robot-Studio/releases/latest)
+
+### Menguji tempo di [Robot-ML](https://github.com/hairift/Robot-ML)
+
+Pada simulasi MuJoCo di bawah, gestur **senang** mencapai pose yang sama dalam 1,42 detik di kiri dan 3,02 detik di kanan. Perhatikan perubahan arah kedua tangan. [Lihat video dan hasil pengukuran](https://github.com/hairift/Robot-ML/blob/main/dokumentasi/perbandingan.mp4).
+
+![Perbandingan tempo acuan dan tempo terlatih di MuJoCo](docs/mrgreat/tempo.gif)
+
+Rilis **v1.1.1** memakai [pengatur tempo](main/servo_tempo.h) untuk gestur otomatis. Perintah manual tetap memakai durasi sebelumnya dan dapat menyela gestur. Angka di atas berasal dari simulasi, bukan pengukuran robot fisik. Lihat [cara menguji servo](docs/mrgreat-servo.md#kecepatan-servo).
 
 ## Poster
 
@@ -125,7 +149,7 @@ pastikan ground USB satu jalur dengan ground sistem.
 ```powershell
 $env:IDF_TOOLS_PATH = "C:\Espressif"
 & "C:\Users\riana\esp-idf-v6.0.2\export.ps1"
-cd "D:\ESP_32_Project\MrGreat-Robot-v1.1-main"
+cd "D:\Riri-Boneka-V0.1\MrGreat-Robot-v1.1-main"
 idf.py set-target esp32s3
 idf.py build
 idf.py -p COM3 flash monitor
@@ -137,11 +161,18 @@ Bila flash serial kurang stabil, turunkan baud rate:
 idf.py -p COM3 -b 115200 flash
 ```
 
-Atau flash langsung berkas firmware gabungan (`.bin` tunggal) dari halaman
-**GitHub Releases**:
+### Flash ESP32-S3
+
+Untuk ESP32-S3 dengan flash **16 MB** dan PSRAM **8 MB**, ekstrak [paket Mr Great Robot](https://github.com/hairift/MrGreat-Robot-v1.1-main/releases/download/v1.1.1/mrgreat-v1.1.1-esp32s3.zip). Jalankan dari folder hasil ekstraksi di terminal ESP-IDF 6.0.2. Ganti `COM3` dengan port perangkat. Skrip memeriksa SHA-256 sebelum menulis lima bagian firmware dan melewati partisi NVS.
 
 ```powershell
-python -m esptool --chip esp32s3 -p COM3 -b 460800 write_flash 0x0 mrgreat-v1.1-esp32s3-merged.bin
+.\flash.ps1 -Port COM3
+```
+
+Untuk pemasangan bersih, [berkas gabungan](https://github.com/hairift/MrGreat-Robot-v1.1-main/releases/download/v1.1.1/mrgreat-v1.1.1-esp32s3-merged.bin) ditulis mulai **0x0**. Cara ini menimpa NVS termasuk pengaturan Wi-Fi. Simpan konfigurasi terlebih dahulu.
+
+```powershell
+python -m esptool --chip esp32s3 -p COM3 -b 460800 write-flash 0x0 mrgreat-v1.1.1-esp32s3-merged.bin
 ```
 
 ## Dokumentasi Terkait
@@ -174,9 +205,7 @@ Proyek ini adalah **V1.1**. Baris berikut muncul paling awal di monitor:
 I main: Mr Great Robot V1.1
 ```
 
-Angka `App version` (`2.6.0`) yang muncul tepat sesudahnya adalah versi basis
-firmware hulu dan sengaja dipertahankan agar server OTA tidak menimpa firmware
-kustom Mr Great dengan firmware hulu standar.
+Tag paket **v1.1.1** membedakan rilis GitHub. Monitor tetap menampilkan V1.1 dan `App version` 2.6.0 untuk kompatibilitas OTA.
 
 ## Catatan Rilis
 

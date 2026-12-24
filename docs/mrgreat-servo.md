@@ -25,7 +25,11 @@ Firmware memakai pull-up internal, sehingga tombol aktif saat ditekan ke GND. Pa
 
 ## Kecepatan Servo
 
-Gerakan servo dihaluskan dengan interpolasi sekitar 20 ms per frame. Durasi tiap aksi tetap mengikuti urutan gerakan, tetapi servo tidak langsung meloncat ke sudut tujuan sehingga gerakan terasa lebih natural dan tidak terlalu cepat.
+Setiap 20 ms pengendali menghitung posisi pada kurva minimum jerk. Untuk emosi, sapaan dan gerakan saat berbicara, [rumus Robot-ML](https://github.com/hairift/Robot-ML/blob/b3fbaea/Muhammad-Arif-Triyana/mrgreat/gerak.py) memakai jarak sudut terbesar dari tiga servo. Durasi mengikuti nilai terpanjang antara waktu pose, prediksi model dan batas kecepatan puncak kurva 320°/detik. Hasilnya dibulatkan ke atas ke kelipatan 20 ms. Tiga koefisien tersimpan di firmware sehingga robot tidak perlu menjalankan Python atau PPO.
+
+Perintah manual tetap memakai batas laju rata-rata sebelumnya. Contohnya, perpindahan 120° dengan permintaan 200 ms memerlukan 720 ms pada gestur otomatis dan 380 ms pada perintah manual, sebelum jeda antarsaluran. Tiap lengan aktif menambah jeda 60 ms dan tetap di posisi awal selama menunggu.
+
+Setelah flash, periksa pose netral, picu ekspresi senang, lalu ucapkan `angkat tangan kanan` saat robot bergerak. Pastikan perintah menyela gestur, sisi lengan benar dan bahu tidak bergesekan. Uji kembali saat audio diputar dan periksa log untuk mendeteksi restart.
 
 ## Perintah Servo
 
@@ -70,7 +74,7 @@ Gunakan `self.servo.power` untuk mengaktifkan atau mematikan servo. Gunakan `sel
 ## Build dan Uji
 
 ```powershell
-cd E:\MrGreat-IOT-ESP32\MrGreat-esp32-main
+cd D:\Riri-Boneka-V0.1\MrGreat-Robot-v1.1-main
 idf.py build
 idf.py -p COM3 flash
 idf.py -p COM3 monitor

@@ -1,4 +1,5 @@
 #include "servo_controller.h"
+#include "servo_tempo.h"
 
 #include <cctype>
 #include <cmath>
@@ -28,7 +29,6 @@
 // Disamakan dengan masa override manual supaya kedua penanda berakhir
 // bersamaan dan tidak ada selang waktu yang tidak konsisten.
 #define MANUAL_POSE_HOLD_MS MANUAL_OVERRIDE_MS
-#define SERVO_FRAME_MS  20
 #define SERVO_REST_RELEASE_MS 350
 // Jeda gerak saat berbicara dibuat tenang (1200 ms) agar lonjakan arus servo
 // tidak mengganggu kestabilan sinyal Wi-Fi saat aliran audio berlangsung.
@@ -48,11 +48,6 @@
 // Jeda antar penyalaan servo saat boot. Menyalakan tiga servo sekaligus
 // membuat lonjakan arusnya menumpuk pada satu titik.
 #define SERVO_INIT_STAGGER_MS 150
-
-// Batas laju sudut servo dalam derajat per detik. Nilai 320 deg/s menjaga
-// gerak tetap ekspresif namun meredam lonjakan arus puncak agar catu daya RF
-// Wi-Fi dan penguat audio tidak terganggu.
-#define SERVO_MAKS_DERAJAT_PER_DETIK 320
 
 // Selisih awal gerak antar saluran dalam jumlah frame (3 frame = 60 ms).
 // Kepala mulai lebih dulu, lalu lengan kanan, lalu lengan kiri, supaya puncak
@@ -433,6 +428,9 @@ int ServoController::AngleToUs(int angle_deg) {
 // Interpolasi minimum-jerk memakai FPU float bawaan ESP32-S3 (bukan double
 // perangkat lunak) agar loop 50 Hz sangat ringan dan tidak membebani CPU.
 static int32_t EaseMinimumJerkQ16(int32_t start, int32_t target, int frame, int frames) {
+    if (frame <= 0) {
+        return start;
+    }
     if (frames <= 1) {
         return target;
     }
@@ -510,7 +508,6 @@ void ServoController::InitServo(int channel, int gpio, int init_angle_deg) {
     cfg.gpio_num   = gpio;
     cfg.speed_mode = SERVO_MODE;
     cfg.channel    = (ledc_channel_t)channel;
-    cfg.intr_type  = LEDC_INTR_DISABLE;
     cfg.timer_sel  = SERVO_TIMER;
     cfg.duty       = 0;
     cfg.hpoint     = 0;
@@ -764,15 +761,7 @@ void ServoController::MoveToAngles(int head_angle, int rarm_angle, int larm_angl
     if (delta_larm > delta_maks) {
         delta_maks = delta_larm;
     }
-    const int durasi_minimum_ms = delta_maks * 1000 / SERVO_MAKS_DERAJAT_PER_DETIK;
-    if (duration_ms < durasi_minimum_ms) {
-        duration_ms = durasi_minimum_ms;
-    }
-
-    int frames = (duration_ms + SERVO_FRAME_MS - 1) / SERVO_FRAME_MS;
-    if (frames < 1) {
-        frames = 1;
-    }
+    const int frames = ServoFrames(delta_maks, duration_ms, manual_move);
 
     // Tiap saluran memakai jendela gerak yang sama panjang, tetapi dimulai
     // bergeser beberapa frame supaya puncak arusnya tidak berbarengan.
@@ -801,11 +790,11 @@ void ServoController::MoveToAngles(int head_angle, int rarm_angle, int larm_angl
         int head_frame = frame - geser_head;
         int rarm_frame = frame - geser_rarm;
         int larm_frame = frame - geser_larm;
-        if (head_frame < 1) head_frame = 1;
+        if (head_frame < 0) head_frame = 0;
         else if (head_frame > frames) head_frame = frames;
-        if (rarm_frame < 1) rarm_frame = 1;
+        if (rarm_frame < 0) rarm_frame = 0;
         else if (rarm_frame > frames) rarm_frame = frames;
-        if (larm_frame < 1) larm_frame = 1;
+        if (larm_frame < 0) larm_frame = 0;
         else if (larm_frame > frames) larm_frame = frames;
 
         int32_t next_head_q16 =

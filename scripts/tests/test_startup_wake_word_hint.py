@@ -47,7 +47,7 @@ class StartupWakeWordHintTests(unittest.TestCase):
     def test_startup_hint_is_a_localized_one_time_assistant_message_with_a_five_second_timeout(self):
         locales = ROOT / "main/assets/locales"
         english = json.loads((locales / "en-US/language.json").read_text())["strings"]["WAKE_WORD_HINT"]
-        chinese = json.loads((locales / "zh-CN/language.json").read_text())["strings"]["WAKE_WORD_HINT"]
+        indonesian = json.loads((locales / "id-ID/language.json").read_text())["strings"]["WAKE_WORD_HINT"]
         method = definition(
             (ROOT / "main/application.cc").read_text(),
             "void Application::ShowStartupWakeWordHint()",
@@ -205,19 +205,19 @@ class StartupWakeWordHintTests(unittest.TestCase):
                     assert(skipped.startup_wake_word_hint_timer_ == nullptr);
                 }
 
-                Lang::Strings::WAKE_WORD_HINT = CHINESE_TEMPLATE;
-                Application chinese;
-                chinese.pending_startup_wake_word_hint_ = true;
-                chinese.audio_service_.words = {"你好小智"};
-                chinese.ShowStartupWakeWordHint();
+                Lang::Strings::WAKE_WORD_HINT = INDONESIAN_TEMPLATE;
+                Application indonesian;
+                indonesian.pending_startup_wake_word_hint_ = true;
+                indonesian.audio_service_.words = {"Hai Hai"};
+                indonesian.ShowStartupWakeWordHint();
                 assert(display->messages.size() == 1);
                 assert(display->messages[0].first == "assistant");
-                assert(display->messages[0].second == "说「你好小智」就能唤醒我。");
+                assert(display->messages[0].second == "Ucapkan \"Hai Hai\" untuk membangunkan saya.");
                 display->SetChatMessage("assistant", "New reply");
                 display->SetChatMessage("system", "New alert");
                 advance_time(5000000);
-                assert(chinese.events & MAIN_EVENT_STARTUP_HINT_TIMEOUT);
-                chinese.HideStartupWakeWordHint();
+                assert(indonesian.events & MAIN_EVENT_STARTUP_HINT_TIMEOUT);
+                indonesian.HideStartupWakeWordHint();
                 assert(display->messages.size() == 2);
                 assert(display->messages[0].second == "New reply");
                 assert(display->messages[1].second == "New alert");
@@ -231,7 +231,7 @@ class StartupWakeWordHintTests(unittest.TestCase):
             }
         '''
         driver = textwrap.dedent(platform).replace("ENGLISH_TEMPLATE", json.dumps(english, ensure_ascii=False))
-        driver += method + hide + textwrap.dedent(checks).replace("CHINESE_TEMPLATE", json.dumps(chinese, ensure_ascii=False))
+        driver += method + hide + textwrap.dedent(checks).replace("INDONESIAN_TEMPLATE", json.dumps(indonesian, ensure_ascii=False))
         self.compile_and_run(driver)
 
     def test_expiry_removes_only_the_hint_on_oled_classic_lcd_and_wechat_lcd(self):

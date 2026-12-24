@@ -61,6 +61,15 @@ class McpServerTest(unittest.TestCase):
                     void Reboot() { std::abort(); }
                     bool UpgradeFirmware(const std::string&) { std::abort(); }
                 };
+                // Simulate background dispatch through the host's deferred queue.
+                using BaseType_t = int;
+                constexpr BaseType_t pdPASS = 1;
+                inline BaseType_t xTaskCreatePinnedToCore(void (*task)(void*), const char*, int,
+                                                         void* data, int, void*, int) {
+                    Application::GetInstance().Schedule([task, data]() { task(data); });
+                    return pdPASS;
+                }
+                inline void vTaskDelete(void*) {}
                 class Settings {
                 public:
                     Settings(const std::string&, bool = false) {}

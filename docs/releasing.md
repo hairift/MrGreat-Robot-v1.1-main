@@ -26,10 +26,10 @@ The equivalent commands are:
 
 ```sh
 # Build all variants, upload all packages, and publish the latest release.
-gh workflow run release.yml --repo 78/xiaozhi-esp32 --ref main -f publish=true
+gh workflow run release.yml --ref main -f publish=true
 
 # Build all variants and leave the resulting release as a draft.
-gh workflow run release.yml --repo 78/xiaozhi-esp32 --ref main -f publish=false
+gh workflow run release.yml --ref main -f publish=false
 ```
 
 Public releases require the default branch. The workflow uses only its built-in

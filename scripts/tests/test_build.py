@@ -190,11 +190,16 @@ class VersionTests(unittest.TestCase):
                     )
 
         for path in ROOT.glob("sdkconfig.defaults*"):
-            self.assertNotRegex(
-                path.read_text(encoding="utf-8"),
-                r"CONFIG_(?:SR_WN_|USE_(?:ESP|AFE|CUSTOM)_WAKE_WORD|WAKE_WORD_DISABLED)",
-                f"{path}: build.py selects the wake-word model and implementation",
+            defaults = path.read_text(encoding="utf-8")
+            selections = re.findall(
+                r"^CONFIG_(?:SR_WN_\w+|USE_(?:ESP|AFE|CUSTOM)_WAKE_WORD|WAKE_WORD_DISABLED)=y$",
+                defaults, re.MULTILINE,
             )
+            expected = []
+            if path.name == "sdkconfig.defaults":
+                expected = ["CONFIG_USE_CUSTOM_WAKE_WORD=y"]
+                self.assertIn('CONFIG_CUSTOM_WAKE_WORD="hai hai"', defaults.splitlines())
+            self.assertEqual(selections, expected, path)
 
     def test_gc0308_camera_sdkconfig_keys_use_digit_zero(self):
         # ESP-IDF silently ignores unknown Kconfig keys. The GC0308 sensor
@@ -300,11 +305,17 @@ class VersionTests(unittest.TestCase):
                 for key, value in target_defaults.items()
                 if base_defaults.get(key) == value
             }
-            self.assertFalse(
-                duplicate_values,
-                f"sdkconfig.defaults.{target} repeats base defaults: "
-                f"{sorted(duplicate_values)}",
-            )
+            # Wi-Fi buffers are intentionally enabled in both PSRAM profiles.
+            expected_duplicates = set()
+            if target in ("esp32p4", "esp32s3"):
+                expected_duplicates.add("CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP")
+            if target == "esp32s3":
+                expected_duplicates.update({
+                    "CONFIG_ESP_WIFI_RX_BA_WIN",
+                    "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM",
+                    "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM",
+                })
+            self.assertEqual(duplicate_values, expected_duplicates, target)
 
             effective_defaults = dict(base_defaults)
             effective_defaults.update(target_defaults)
@@ -948,8 +959,8 @@ class BuildOptionTests(unittest.TestCase):
                 language,
             )
 
-    def test_belarusian_is_supported(self):
-        self.assertIn("be-BY", build._collect_languages())
+    def test_product_locales_are_supported(self):
+        self.assertEqual(set(build._collect_languages()), {"id-ID", "en-US"})
 
     def test_languages_are_discovered_from_build_configuration(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -1662,7 +1673,7 @@ class LanguageBuildTests(unittest.TestCase):
         ):
             for args, expected in (
                 ([], "CONFIG_LANGUAGE_EN_US=y"),
-                (["--language", "ZH_cn"], "CONFIG_LANGUAGE_ZH_CN=y"),
+                (["--language", "ID_id"], "CONFIG_LANGUAGE_ID_ID=y"),
             ):
                 with self.subTest(args=args):
                     configure.reset_mock()
@@ -1688,8 +1699,8 @@ class LanguageBuildTests(unittest.TestCase):
         with self.mock_idf() as (_, configure, _):
             for language, wake_word, expected in (
                 ("en-US", "nihaoxiaozhi", "CONFIG_SR_WN_WN9_NIHAOXIAOZHI_TTS=y"),
-                ("zh-CN", "hiesp", "CONFIG_SR_WN_WN9_HIESP=y"),
-                ("zh-TW", "wn9_jarvis_tts", "CONFIG_SR_WN_WN9_JARVIS_TTS=y"),
+                ("id-ID", "hiesp", "CONFIG_SR_WN_WN9_HIESP=y"),
+                ("id-ID", "wn9_jarvis_tts", "CONFIG_SR_WN_WN9_JARVIS_TTS=y"),
                 ("en-US", "disabled", None),
             ):
                 with self.subTest(language=language, wake_word=wake_word):
