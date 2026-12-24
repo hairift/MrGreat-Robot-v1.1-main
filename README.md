@@ -11,16 +11,7 @@ perintah suara pengguna.
 
 ## Dari model 3D ke gerakan robot
 
-Mr Great melanjutkan [proyek IoT Minirobot v1.0](https://github.com/hairift/mrgreat-iot-minirobot-v1.0). Untuk merakit versi ini, mulai dari [MrGreat-3DModel](https://github.com/hairift/MrGreat-3DModel). Kedua gambar memperlihatkan **Draft 6** dari sudut yang sama. Perubahan utama ada di sambungan lengan.
-
-| Sebelum penguatan bahu | Sesudah penguatan bahu |
-|:---:|:---:|
-| ![Draft 6 sebelum revisi](docs/mrgreat/bahu-awal.png) | ![Draft 6 dengan bahu baru](docs/mrgreat/bahu-revisi.png) |
-| [Dudukan lama](https://github.com/hairift/MrGreat-3DModel/tree/6a94fe345165d56d7965fbb7e51e4d6fad635897) | [Dua baut M2 × 20 mm terbenam per bahu dan tutup opsional](https://github.com/hairift/MrGreat-3DModel#bahu-dengan-baut-terbenam) |
-
-![Detail baut pada pelat bahu baru](docs/mrgreat/bahu-baut.png)
-
-Saat mencetak ulang, ganti lengan dan pelat sebagai pasangan **07 + 13 di kanan** dan **08 + 12 di kiri**. Tiang lama tidak cocok dengan dudukan baru. Sekrup poros servo tetap dipakai.
+Mr Great melanjutkan [proyek IoT Minirobot v1.0](https://github.com/hairift/mrgreat-iot-minirobot-v1.0). Untuk merakit versi ini, mulai dari [MrGreat-3DModel](https://github.com/hairift/MrGreat-3DModel). Lihat [perbandingan desain lama dan Draft 6](#pratinjau-perangkat) serta [skema rangkaian](#skema-rangkaian).
 
 ### Menyusun gerakan di [Robot Studio](https://github.com/hairift/Robot-Studio)
 
@@ -64,16 +55,28 @@ pilihan bahasa Indonesia/Inggris, serta tab **Lanjutan** (`esp-wifi-connect` 4.0
 
 ## Pratinjau Perangkat
 
-<div align="center">
+Bandingkan bentuk wajah, dudukan layar di dada dan bagian belakang kepala. Kolom kiri menampilkan model 3D sebelumnya. Kolom kanan menampilkan [Draft 6](https://github.com/hairift/MrGreat-3DModel) dengan sambungan bahu yang diperkuat.
 
-| | |
+| Sebelum · Desain lama | Sesudah · Draft 6 |
 |:---:|:---:|
-| <img src="docs/mrgreat/mrgreatrobot%20(1).jpeg" width="330" alt="Mr Great Robot 1"> | <img src="docs/mrgreat/mrgreatrobot%20(2).jpeg" width="330" alt="Mr Great Robot 2"> |
-| <img src="docs/mrgreat/mrgreatrobot%20(3).jpeg" width="330" alt="Mr Great Robot 3"> | <img src="docs/mrgreat/mrgreatrobot%20(4).jpeg" width="330" alt="Mr Great Robot 4"> |
-| <img src="docs/mrgreat/mrgreatrobot%20(5).jpeg" width="330" alt="Mr Great Robot 5"> | <img src="docs/mrgreat/mrgreatrobot%20(6).jpeg" width="330" alt="Mr Great Robot 6"> |
-| <img src="docs/mrgreat/mrgreatrobot%20(7).jpeg" width="330" alt="Mr Great Robot 7"> | |
+| <img src="docs/mrgreat/mrgreatrobot%20(7).jpeg" width="330" alt="Tampak depan pada desain lama"> | <img src="docs/mrgreat/draft6-depan.png" width="330" alt="Tampak depan pada Draft 6"> |
+| <img src="docs/mrgreat/mrgreatrobot%20(4).jpeg" width="330" alt="Tampak tiga perempat pada desain lama"> | <img src="docs/mrgreat/bahu-revisi.png" width="330" alt="Tampak tiga perempat pada Draft 6"> |
+| <img src="docs/mrgreat/mrgreatrobot%20(3).jpeg" width="330" alt="Wajah pada desain lama"> | <img src="docs/mrgreat/draft6-wajah.png" width="330" alt="Wajah pada Draft 6"> |
+| <img src="docs/mrgreat/mrgreatrobot%20(5).jpeg" width="330" alt="Tampak belakang pada desain lama"> | <img src="docs/mrgreat/draft6-belakang-lurus.png" width="330" alt="Tampak belakang pada Draft 6"> |
+| <img src="docs/mrgreat/mrgreatrobot%20(2).jpeg" width="330" alt="Bagian belakang kepala pada desain lama"> | <img src="docs/mrgreat/draft6-belakang.png" width="330" alt="Bagian belakang kepala pada Draft 6"> |
+| <img src="docs/mrgreat/mrgreatrobot%20(6).jpeg" width="330" alt="Sisi kepala dan mikrofon pada desain lama"> | <img src="docs/mrgreat/draft6-mic.png" width="330" alt="Sisi kepala dan mikrofon pada Draft 6"> |
+| <img src="docs/mrgreat/mrgreatrobot%20(1).jpeg" width="330" alt="Kaki dan sepatu pada desain lama"> | <img src="docs/mrgreat/draft6-sepatu.png" width="330" alt="Kaki dan sepatu pada Draft 6"> |
 
-</div>
+<details>
+<summary>Detail sambungan bahu Draft 6</summary>
+
+![Dudukan baut pada pelat bahu](docs/mrgreat/bahu-baut.png)
+
+Setiap bahu memakai [dua baut M2 × 20 mm dengan kepala terbenam](https://github.com/hairift/MrGreat-3DModel#bahu-dengan-baut-terbenam) dan tutup opsional. Saat mencetak ulang, ganti lengan serta pelat sebagai pasangan **07 + 13 di kanan** dan **08 + 12 di kiri**. Sekrup poros servo tetap dipakai.
+
+[Render Draft 6 sebelum penguatan bahu](docs/mrgreat/bahu-awal.png)
+
+</details>
 
 ## Fitur Utama
 
@@ -95,6 +98,18 @@ pilihan bahasa Indonesia/Inggris, serta tab **Lanjutan** (`esp-wifi-connect` 4.0
 2. Server RAG Mr Great bila `CONFIG_MRGREAT_SERVER_URL` diisi.
 3. Pencarian web di `main/web_search.cc` untuk data terkini.
 4. Pengetahuan bawaan model untuk pertanyaan umum.
+
+## Skema Rangkaian
+
+[![Skema rangkaian Mr Great Robot dari Cirkit Designer](docs/mrgreat/skema-rangkaian.png)](docs/mrgreat/skema-rangkaian.png)
+
+[Buka skema Mr Great Robot dalam ukuran penuh](docs/mrgreat/skema-rangkaian.png?raw=true)
+
+Gambar memperlihatkan ESP32-S3, mikrofon, penguat audio, layar TFT, tiga servo, USB-C dan rangkaian daya.
+
+> **Perbedaan dengan firmware v1.1.1**
+>
+> Gambar memakai TFT 1,8 inci dan jalur servo yang berbeda. Firmware memakai OLED I²C dengan SDA di `GPIO10` dan SCL di `GPIO9`. Sinyal servo kepala memakai `GPIO17`, tangan kanan `GPIO38` dan tangan kiri `GPIO39`. Gunakan [tabel pin perangkat](#pin-perangkat) dan [konfigurasi papan](main/boards/bread-compact-wifi/config.h) sebagai acuan sambungan sinyal.
 
 ## Pin Perangkat
 
